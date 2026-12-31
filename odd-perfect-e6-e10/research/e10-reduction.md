@@ -1,61 +1,81 @@
 # Issue 2 · 十九项 QE 的共同归约
 
-在 [tenUzeroZ](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/5d6a418b321eae0690c1b947f3ef89780df9434c/e10.md#tenuzeroz) 的条件下，考虑单条 $H^2$ 给 $Z$ 两份、从 $q+1$ 和外部高次行各收一份的分配。取 $\lambda=h=0,\ K_Z=0$。$H$ 给 $W$ 的份数是 $k$，外部高次行给 $W$ 的份数为 $K$。本篇使用整数 abc、截断 Vojta 和前置归约。只排除指定无穷子列。
+在 [tenUzeroZ](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/5d6a418b321eae0690c1b947f3ef89780df9434c/e10.md#tenuzeroz) 的条件下，考虑单条 $H^2$ 给 $Z$ 两份、从 $q+1$ 和外部高次行各收一份的分配。取 $\lambda=h=0,\ K_Z=0$。 $H$ 给 $W$ 的份数是 $k$，外部高次行给 $W$ 的份数为 $K$。本篇使用整数 abc、截断 Vojta 和前置归约。只排除指定无穷子列。
 
 整篇只用[二进共同界](e10-caps.md)、[两列辐角](e10-angles.md)和外部费用。所有参数只剩一组普通行份数 $321$，再按给 $W$ 的外部份数收尾。不必用十一进分盘，也不必把 $T$ 或普通行加入曲线。
 
 ## 1. 外部费用和普通行数
 
-记 $r$ 为外部高次底数的根基大小，$E$ 为超过四次的代价，$\gamma=2r+E$。由 $\operatorname{rad}(N)^2\ge N$，
+记 $r$ 为外部高次底数的根基大小， $E$ 为超过四次的代价， $\gamma=2r+E$。由 $\operatorname{rad}(N)^2\ge N$，
+
 $$
                  Q\ge 2R+8+\gamma .
 $$
+
 使用[共同界第 5 节](e10-caps.md)的结论
+
 $$
       \gamma<4,\quad \gamma<R/2+2,\quad
       3\gamma/2<R+13/6,\qquad R\le3\ \Longrightarrow\ \gamma\le R.     \tag{1}
 $$
+
 写 $\delta=s-R$。由特征零的 $Z^2W^k\mid f(H)$，求导后有 $ZW^{\max(k-1,0)}\mid H'$，故
+
 $$
                \delta\ge k/2,\quad \delta>\max(k-1,0).
 $$
+
 由外部输出和 (1)，
+
 $$
         r<2,\qquad K+s\le4r+E=2\gamma-E,\qquad K+\delta+E<4.       \tag{2}
 $$
+
 故 $K+k\le4$，普通行给 $W$ 共 $U=10-K-k\ge6$ 份。
 
-令 $T^a$ 为给 $H$ 一份的外部行，$t=[T]$，$l$ 是该行给 $W$ 的份数。写 $n_T$ 为 $T^a$ 的极限大小，$a$ 无界时 $t=0$。则
+令 $T^a$ 为给 $H$ 一份的外部行， $t=[T]$， $l$ 是该行给 $W$ 的份数。写 $n_T$ 为 $T^a$ 的极限大小， $a$ 无界时 $t=0$。则
+
 $$
     n_T\ge s+l,\quad n_T\ge4t,\quad E\ge n_T-4t,\qquad
     y=r-t\le\gamma/2-(s+l)/4<1 .                                 \tag{3}
 $$
+
 $y$ 指扣除 $T$ 后的实际根基大小。第四式来自 $2t+E\ge n_T/2$。
 
 由[两列辐角第 4 节](e10-angles.md)，(3) 给出的 $y<1$ 迫使 $U\le6$。故
+
 $$
           K+k=4,\qquad U=6,\qquad\text{普通行恰为 }321 .         \tag{4}
 $$
+
 其中一份行大小 $x$ 不超过 $y$。三份行大小至少二，超过 $r$，故两份行大小至多 $r<2$。于是[二阶移位](e10-zero.md)第 2 节给
+
 $$
                           y\ge x\ge2/3 .                        \tag{5}
 $$
+
 这里不使用该文第 1 节的 $Q\le5R$ 反设。只用第 2 节中一条一份行和一条两份行的整数同余。
 
 ## 2. 实际供给者不得兼给 $W$
 
 由 $K+\delta+E<4$ 以及 (4)，有 $\delta+E<k$。故 $k\ge1$，又因 $\delta>k-1$ 得 $E<1$。再用 (2) 及[共同界第 5 节](e10-caps.md)，得
+
 $$
                   R+3<K+s\le2\gamma\le(8R-8)/3 .
 $$
+
 所以 $R>17/5$。若 $a\ge6$ 或指数无界，则 $E\ge n_T/3\ge s/3>1$。故 $a=4$，于是
+
 $$
         4t\ge s+l,\qquad 2y+E=\gamma-2t<2-(\delta+l)/2 .         \tag{6}
 $$
+
 由 (5) 得 $\delta+l<4/3$。又 $\delta\ge k/2\ge1/2$ 及 $\delta>k-1$，所以
+
 $$
                           l=0,\qquad k=1\ \text{或}\ 2 .
 $$
+
 这也回答了实际供给者还可以给几份 $W$ 的问题。只用到此处时，该行已经不能给任何一份。
 
 ## 3. 其余外部行的费用

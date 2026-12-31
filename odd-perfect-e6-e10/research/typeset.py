@@ -221,7 +221,8 @@ def inline(s):
                 raise ValueError(a)
             result.append(plain(a))
         elif a.startswith('$'):
-            result.append(a)
+            # GitHub's backtick form protects subscripts from Markdown emphasis.
+            result.append('$' + a[2:-2] + '$' if a.startswith('$`') and a.endswith('`$') else a)
         elif a.startswith('**'):
             result.append(r'{\sffamily\bfseries ' + inline(a[2:-2]) + '}')
         elif a.startswith('`'):

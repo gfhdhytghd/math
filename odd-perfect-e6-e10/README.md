@@ -4,7 +4,7 @@
 
 **两项条件性候选证明，供同行复核。** 六次分支的主稿把指定分配的上界推进到 $R\le 1$。十次分支的主稿对上游筛选后剩下的 23 种分配逐组给出排除论证。两页短稿各取一个可单独核查的局部引理，完整结论见长稿。
 
-研究对象是满足 $3\nmid N$ 且 $\operatorname{rad}(N)^2\ge N$ 的假想奇完全数无穷反例子列。这里 $\operatorname{rad}(N)$ 为不同素因子的乘积，$R=\lim \log Z/\log W$。主稿沿用[上游前置引理](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/1670dbc16183b6b92de48aa6d7151634d17e1b39/PREREQUISITES.md)中的整数 abc、截断 Vojta 和指定归约。结论只涉及下列两种分配，不排除有限例外，未解决整个根基不等式或奇完全数存在性问题。
+研究对象是满足 $3\nmid N$ 且 $\operatorname{rad}(N)^2\ge N$ 的假想奇完全数无穷反例子列。这里 $\operatorname{rad}(N)$ 为不同素因子的乘积， $R=\lim \log Z/\log W$。主稿沿用[上游前置引理](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/1670dbc16183b6b92de48aa6d7151634d17e1b39/PREREQUISITES.md)中的整数 abc、截断 Vojta 和指定归约。结论只涉及下列两种分配，不排除有限例外，未解决整个根基不等式或奇完全数存在性问题。
 
 ## 问题 1 · 从端点到整个上段
 
@@ -16,13 +16,13 @@
 
 ## 问题 2 · 23 个未决标签
 
-[原问题 #2](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/issues/2) 固定 $e=10$、$5R>11$、$g=2$、$K_Z=\lambda=h=0$，由同一条平方行 $H^2$ 给 $Z$ 两份。上游从 139 项中先后筛掉 98 项和 18 项。余下的 23 项按 $H$ 的两份输入分类。$k$ 表示 $H^2$ 给 $W$ 的份数。
+[原问题 #2](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/issues/2) 固定 $e=10$、 $5R>11$、 $g=2$、 $K_Z=\lambda=h=0$，由同一条平方行 $H^2$ 给 $Z$ 两份。上游从 139 项中先后筛掉 98 项和 18 项。余下的 23 项按 $H$ 的两份输入分类。 $k$ 表示 $H^2$ 给 $W$ 的份数。
 
 | 两份输入的来源 | 数量 | 本稿的排除论证 |
 | --- | ---: | --- |
-| QQ，均来自 $q+1$ | 4 | [二进盘给出 $Q\le5R$，再比较各行费用](research/e10-qq.md) |
-| QE，来自 $q+1$ 和外部高次行，$k=0$ | 5 | [两列辐角与普通行数](research/e10-angles.md) · [共同归约](research/e10-reduction.md) |
-| QE，来自 $q+1$ 和外部高次行，$k>0$ | 14 | [外部供给限制](research/e10-supplier.md) · [共同归约](research/e10-reduction.md) |
+| QQ，均来自 $q+1$ | 4 | [二进盘分析](research/e10-qq.md)给出 $Q\le5R$，再比较各行费用 |
+| QE，来自 $q+1$ 和外部高次行， $k=0$ | 5 | [两列辐角与普通行数](research/e10-angles.md) · [共同归约](research/e10-reduction.md) |
+| QE，来自 $q+1$ 和外部高次行， $k>0$ | 14 | [外部供给限制](research/e10-supplier.md) · [共同归约](research/e10-reduction.md) |
 
 [十次摘要](research/issue-2.md)给出两类论证的关键不等式。[逐项索引](label-index.csv)将每个编号对应到正文和节号。表中的 `open` 表示上游筛选结果。此处保留上游原始状态。
 
