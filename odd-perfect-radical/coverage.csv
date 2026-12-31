@@ -392,7 +392,7 @@ T20-0390,priority,open,open,0
 T20-0391,priority,open,open,0
 T20-0392,priority,open,open,0
 T20-0393,priority,open,open,0
-T20-0394,priority,open,open,0
+T20-0394,priority,open,linear,0
 T20-0395,priority,open,linear,0
 T20-0396,priority,open,open,0
 T20-0397,priority,open,open,0
@@ -417,8 +417,8 @@ T20-0415,priority,open,open,0
 T20-0416,priority,open,open,0
 T20-0417,priority,open,open,0
 T20-0418,priority,open,open,0
-T20-0419,priority,open,open,0
-T20-0420,priority,open,open,0
+T20-0419,priority,open,linear,0
+T20-0420,priority,open,linear,0
 T20-0421,priority,open,linear,0
 T20-0422,priority,open,open,0
 T20-0423,priority,open,open,0
@@ -779,7 +779,7 @@ T20-0777,provisional,open,open,0
 T20-0778,provisional,open,open,0
 T20-0779,provisional,open,open,0
 T20-0780,priority,open,linear,0
-T20-0781,priority,open,open,0
+T20-0781,priority,open,linear,0
 T20-0782,priority,open,open,0
 T20-0783,provisional,open,open,0
 T20-0784,provisional,open,open,0
@@ -857,7 +857,7 @@ T20-0855,priority,open,open,0
 T20-0856,provisional,open,open,0
 T20-0857,priority,open,open,0
 T20-0858,provisional,open,open,0
-T20-0859,priority,open,open,0
+T20-0859,priority,open,linear,0
 T20-0860,priority,open,open,0
 T20-0861,provisional,open,open,0
 T20-0862,provisional,open,open,0
@@ -1258,7 +1258,7 @@ T20-1256,provisional,open,open,0
 T20-1257,provisional,open,open,0
 T20-1258,provisional,open,open,0
 T20-1259,priority,open,linear,0
-T20-1260,priority,open,open,0
+T20-1260,priority,open,linear,0
 T20-1261,provisional,open,open,0
 T20-1262,provisional,open,open,0
 T20-1263,provisional,open,open,0
@@ -1305,7 +1305,7 @@ T20-1303,provisional,open,open,0
 T20-1304,provisional,open,open,0
 T20-1305,provisional,open,open,0
 T20-1306,priority,open,linear,0
-T20-1307,priority,open,open,0
+T20-1307,priority,open,linear,0
 T20-1308,provisional,open,open,0
 T20-1309,provisional,open,open,0
 T20-1310,provisional,open,open,0
@@ -1355,7 +1355,7 @@ T20-1353,priority,open,open,0
 T20-1354,provisional,open,open,0
 T20-1355,provisional,open,open,0
 T20-1356,provisional,open,open,0
-T20-1357,priority,open,open,0
+T20-1357,priority,open,linear,0
 T20-1358,provisional,open,open,0
 T20-1359,provisional,open,open,0
 T20-1360,provisional,open,open,0
@@ -3072,7 +3072,7 @@ T11-1070,priority,open,open,0
 T11-1071,priority,open,open,0
 T11-1072,priority,open,open,0
 T11-1073,priority,open,open,0
-T11-1074,priority,open,open,0
+T11-1074,priority,open,linear,0
 T11-1075,priority,open,open,0
 T11-1076,priority,open,open,0
 T11-1077,priority,open,open,0
@@ -3273,7 +3273,7 @@ T11-1271,priority,open,open,0
 T11-1272,priority,open,open,0
 T11-1273,priority,open,open,0
 T11-1274,priority,open,open,0
-T11-1275,priority,open,open,0
+T11-1275,priority,open,linear,0
 T11-1276,priority,open,open,0
 T11-1277,priority,open,open,0
 T11-1278,priority,open,open,0
@@ -4198,7 +4198,7 @@ T11-2196,priority,open,open,0
 T11-2197,priority,open,open,0
 T11-2198,priority,open,open,0
 T11-2199,priority,open,open,0
-T11-2200,priority,open,open,0
+T11-2200,priority,open,linear,0
 T11-2201,priority,open,open,0
 T11-2202,priority,open,open,0
 T11-2203,priority,open,open,0
@@ -4367,7 +4367,7 @@ T11-2365,priority,open,open,0
 T11-2366,priority,open,open,0
 T11-2367,priority,open,open,0
 T11-2368,priority,open,open,0
-T11-2369,priority,open,open,0
+T11-2369,priority,open,linear,0
 T11-2370,priority,open,open,0
 T11-2371,priority,open,open,0
 T11-2372,priority,open,linear,0
@@ -5110,9 +5110,9 @@ T11-3108,priority,open,open,0
 T11-3109,priority,open,open,0
 T11-3110,priority,open,open,0
 T11-3111,priority,open,open,0
-T11-3112,priority,open,open,0
-T11-3113,priority,open,open,0
-T11-3114,priority,open,open,0
+T11-3112,priority,open,linear,0
+T11-3113,priority,open,linear,0
+T11-3114,priority,open,linear,0
 T11-3115,priority,open,linear,0
 T11-3116,priority,open,open,0
 T11-3117,priority,open,open,0
@@ -5120,7 +5120,7 @@ T11-3118,priority,linear,linear,1
 T11-3119,priority,open,open,0
 T11-3120,priority,open,open,0
 T11-3121,priority,open,linear,0
-T11-3122,priority,open,open,0
+T11-3122,priority,open,linear,0
 T11-3123,priority,open,linear,0
 T11-3124,priority,open,open,0
 T11-3125,priority,open,open,0
@@ -5260,14 +5260,14 @@ T11-3258,priority,open,open,0
 T11-3259,priority,open,open,0
 T11-3260,priority,open,open,0
 T11-3261,priority,open,linear,0
-T11-3262,priority,open,open,0
-T11-3263,priority,open,open,0
+T11-3262,priority,open,linear,0
+T11-3263,priority,open,linear,0
 T11-3264,priority,open,linear,0
 T11-3265,priority,open,open,0
 T11-3266,priority,open,linear,0
 T11-3267,priority,open,open,0
 T11-3268,priority,open,linear,0
-T11-3269,priority,open,open,0
+T11-3269,priority,open,linear,0
 T11-3270,priority,open,linear,0
 T11-3271,priority,open,open,0
 T11-3272,priority,open,linear,0

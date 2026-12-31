@@ -3,7 +3,7 @@
 Python 3.9+. With --cases provide the upstream cases directory. Without it,
 fetch the two public CSVs from one pinned upstream commit and check their SHA256.
 The verifier does not call a solver and rejects missing cases or subbranches.
-See ten-ledger.md for the mathematical input. All seven variables are nonnegative.
+See ten-ledger.md, mixed-shares.md and the two source notes for the input. All seven variables are nonnegative.
 """
 import argparse
 import csv
@@ -29,7 +29,10 @@ DIGESTS = {
 }
 R, P, w, r, E, x, y = linear.coordinates(7)
 Q, beta, gamma, high = 2*P-w, 10-P, 2*r+E, 4*r+E
-SINGLE_LOW = (0, 0, 0, 1, 1, 1, 2, 3, 3, 3, 4)
+SINGLE_LOW = (0, 0, 0, 1, F(4, 3), F(9, 5), F(23, 10),
+              3, F(10, 3), F(19, 5), F(43, 10))
+MIXED = {(1, 2): F(1, 2), (1, 3): F(1, 6), (2, 3): F(2, 5),
+         (2, 4): F(1, 5), (1, 2, 3): F(13, 20)}
 
 
 def require(ok, text):
@@ -66,7 +69,8 @@ def check_low():
     for u, target in enumerate(SINGLE_LOW):
         def bound(p):
             groups = set(p)
-            return u - 2*len(groups-{1}) - int(1 in groups and 2 not in groups)
+            gain = max([0] + [v for combo, v in MIXED.items() if set(combo) <= groups])
+            return u - 2*len(groups) + int(1 in groups) + 2*gain
         require(min(map(bound, partitions(u, u))) == target, f"U={u}")
 
 
@@ -103,7 +107,7 @@ def models(z, double):
         if U:
             rows.append(r >= (1 if U >= 2 else F(1, 2)))
     if U >= 3:
-        rows.append(r >= (1 if U >= 5 else F(1, 2)))
+        rows.append(r >= (1 if U >= 4 else F(2, 3)))
     if U >= 7 and KZ:
         rows.append(gamma >= 3)
     if U >= 7 and K:
@@ -138,15 +142,16 @@ def models(z, double):
         if h >= 2 and c:
             rows.append(beta+w >= 2)
         cuts = [("d", [10*(d-2) >= beta]), ("beta", [9*beta >= 10])]
-    for s in range(g+1):
+    # t20-source.md and t11-source.md settle the other s directly.
+    allow_one = g == 1 and b == 2 and U <= 5
+    for s in range(1 + int(allow_one)):
         external_A = w-s*R-c
         fixed = [
             external_A >= 0, Q >= (g-s)*R+h-c+dQ,
             high >= external_A+cofactor+low,
             bound(spare-external_A+r), bound(correction-external_A+r),
         ]
-        if g == 2 and s:
-            fixed.append(Q <= 2*R+P)
+
         for name, extra in cuts:
             yield f"{s}/{name}", rows+fixed+extra
 

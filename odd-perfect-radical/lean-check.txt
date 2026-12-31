@@ -1,4 +1,9 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+CommonZero.lean
+'OddPerfect.CommonZero.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.CommonZero.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.CommonZero.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.CommonZero.common_order' depends on axioms: [propext, Quot.sound]
 HeightBudget.lean
 'OddPerfect.HeightBudget.sextic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.HeightBudget.decic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,6 +18,15 @@ LargeColumns.lean
 'OddPerfect.LargeColumns.third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.LargeColumns.rad_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.LargeColumns.last_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MixedShares.lean
+'OddPerfect.MixedShares.pair13' depends on axioms: [propext, Quot.sound]
+'OddPerfect.MixedShares.pair23a' depends on axioms: [propext, Quot.sound]
+'OddPerfect.MixedShares.pair23b' depends on axioms: [propext, Quot.sound]
+'OddPerfect.MixedShares.pair24' depends on axioms: [propext, Quot.sound]
+'OddPerfect.MixedShares.sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MixedShares.sum23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MixedShares.sum24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MixedShares.sum123' depends on axioms: [propext, Classical.choice, Quot.sound]
 Mutual.lean
 'OddPerfect.Mutual.norm_identity' depends on axioms: [propext, Quot.sound]
 'OddPerfect.Mutual.residue' depends on axioms: [propext, Quot.sound]
@@ -20,6 +34,12 @@ Mutual.lean
 'OddPerfect.Mutual.eliminate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Mutual.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Mutual.provider_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddRotation.lean
+'OddPerfect.OddRotation.sign_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.OddRotation.odd_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.OddRotation.balanced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.OddRotation.next_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.OddRotation.external_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 Opposite.lean
 'OddPerfect.Opposite.square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Opposite.numerator' depends on axioms: [propext, Quot.sound]
@@ -64,4 +84,13 @@ ThirdOrder.lean
 'OddPerfect.ThirdOrder.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 9 files and audited 56 declarations.
+TwoSources.lean
+'OddPerfect.TwoSources.t20_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t20_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t20_mod_three' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TwoSources.t01_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t01_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 13 files and audited 81 declarations.

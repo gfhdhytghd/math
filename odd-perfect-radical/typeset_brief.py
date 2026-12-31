@@ -27,19 +27,18 @@ $q\mid\sigma(p^a)$，其中 $a=v_p(N)$。称 $X$ 给 $Y$ 的份数为 $v_Y(\sigm
 
 \textbf{六次与十次。}\refnote{common-curve}{共同曲线的论证}将 $W,Z,p,q$ 放到同一条有理曲线上。
 在十次上段，\refnote{large-columns}{所有给 $Z$ 供份的底数}均可加入这条曲线。
-T01 和 T11 中，若外部高次行 $T^b$ 给 $Z$ 一份，则 $\operatorname{ord}_Z(T)=b+1$，且 $3\nmid b+1$。
+T01 的三条单份和单条三份中，\refnote{t01-index}{给 $Z$ 供份的外部高次行}只能为四次或六次。
 
 \textbf{十次上段。}T00 的\refnote{ten-double}{双极点情形}全部排除。
-单极点情形还剩 $3+1, 2+2, 2+1+1$ 三种拆分。
-T20 满足\refnote{ten-cap}{次数界} $2Q\le8R+P$。
+单极点还剩 $3+1,2+2,2+1+1$。在 \refnote{t20-source}{T20 全部编号}及 \refnote{t11-source}{T11 的两条单份}中，均有 $Z\nmid A$，因此 $G=A(q+1)$ 给 $Z$ 的份额都来自 $q+1$。
 下表按上游编号统计，同一编号可在两种极点下分别排除。
 
 \begin{center}\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule 表 & 总数 & 排除单极点 & 排除双极点 & 两者均排除 & 尚缺至少一种\\
-\midrule T20 & 2,000 & 59 & 267 & 50 & 1,950\\
-T11 & 6,707 & 204 & 915 & 122 & 6,585\\
-\midrule 合计 & 8,707 & 263 & 1,182 & \textbf{172} & 8,535\\
+\midrule T20 & 2,000 & 59 & 275 & 50 & 1,950\\
+T11 & 6,707 & 204 & 926 & 122 & 6,585\\
+\midrule 合计 & 8,707 & 263 & 1,201 & \textbf{172} & 8,535\\
 \bottomrule
 \end{tabular*}\end{center}
 
@@ -84,7 +83,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 若 $y^4\mid f(s)$，则固定 $y,v,A,t,J$ 后，\refnote{pell-direct}{同余条件}使 $C$ 至多剩一个候选。仍需排除该候选及其余分配。
 
 \thinrule
-{\color{ash}\small 本稿供复核。9 个 Lean 文件核对 56 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。13 个 Lean 文件核对 81 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
