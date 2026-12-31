@@ -1,0 +1,71 @@
+e6: 100 exact linear certificates, GF(2) identities, triple-root identity over Z, shifts n=3..32 and 5 final row patterns
+e6: endpoint v < 49/45, gap > 2/45 (weak derivative: >= 2/45)
+e6: integer abc only, v <= 1809/1600, 40 certificates
+e6: finite core, 59 exact scalar certificates
+Entry lemmas: 47 certificates, row and identity checks, 384 exact pullback radii
+F5: 2 polynomial identities, coprime specialization and 15 distinct pairs OK
+e6 lower interval: 127 exact linear certificates, 4 pairs of marks and their signed coefficients
+e10: 139 distinct CSV labels, including 4 open QQ and 19 open QE
+e10: integer-only ranges and conditional closures, 58 certificates
+e10: supplier, 49 certificates, 48 signed patterns
+e10: entry and QQ balance, 290 certificates including 286 integer triples, 3 exact polynomial identities
+e10 common proof: 68 linear certificates {'global': 7, 'rows': 10, 'binary': 8, 'angle': 4, 'six shares': 7, 'available': 2, 'extra': 2, 'exclusive': 7, 'eleven': 21}, main 321, backup [(2, 2, 1, 1), (3, 1, 1, 1), (3, 2, 1), (3, 2, 1, 1)]
+e10: QQ, binary polynomial identities and 7 linear certificates, 4 labels
+e10: squarefree auxiliary polynomial and four identities over F_11
+e10: 19 strict margins and 5 k >= 3 labels
+e10: k=2, 5 weight rows x 6 inequalities, 2 strict endpoints, 4 labels
+k=1: 165 ordered lists, 62 final branches, 537 exact dual certificates
+k=1: {'at most one Q': 62, 'branches': 212, 'common': 99, 'no multiple Q': 62, 'sizes': 40, 'weight I': 62}
+e10: k=1, 3 weight rows and 5 labels
+e10: k=0 QE, large-q identities, 9 certificates and one row pattern for Q <= 5R
+e10: all 23 open labels indexed, 14 also in the separate k-positive proofs
+Exported 1391 exact linear certificates to certificates.jsonl
+Independent arithmetic replay passed: 1391 certificates
+{'e6-upper': 100, 'e6-abc': 40, 'e6-core': 59, 'entry': 47, 'e6-lower': 127, 'e10-ranges': 58, 'e10-supplier': 49, 'e10-balance': 290, 'e10-QE': 68, 'e10-QQ': 7, 'e10-alternative': 537, 'e10-zero': 9}
+{
+  longer: 13,
+  checks: 96,
+  pairs: [
+    '00 02.31', '00 11.22',
+    '00 13.20', '01 01.22',
+    '01 02.21', '01 10.13',
+    '01 11.12', '10 01.31',
+    '10 10.22', '10 11.21',
+    '10 12.20'
+  ],
+  other: [ '01.11.21 321', '10.11.12 321' ]
+}
+sixX: residue, multiplicity, and scalar checks passed
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'OddPerfect.Sextic.endpoint_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Sextic.endpoint_13_two_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Abundance.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Abundance.no_vv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.IntegerBound.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.IntegerBound.pointwise_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Supplier.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Supplier.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Supplier.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Triple.interpolation' depends on axioms: [propext, Quot.sound]
+'OddPerfect.Triple.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Angles.no_strict_maximum_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Angles.no_equal_height_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Decic.unit_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Decic.no_large_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeP.large_p_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Thirteen.one_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Thirteen.no_13_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Entry.Data.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Entry.Supply.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Entry.Supply.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Network.max_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Allocations.qe_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Allocations.no_QE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Allocations.no_QQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Disks.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Disks.no_QE_of_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Double.unit_QQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Double.large_Z_QQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Disks.QQ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Disks.no_QQ_of_disks' depends on axioms: [propext, Classical.choice, Quot.sound]

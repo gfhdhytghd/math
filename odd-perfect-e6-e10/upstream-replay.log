@@ -1,0 +1,33 @@
+1670dbc16183b6b92de48aa6d7151634d17e1b39
+Python 3.14.10
+v26.15.1
+node sixSHigh.cjs
+{
+  longer: 13,
+  checks: 96,
+  pairs: [
+    '00 02.31', '00 11.22',
+    '00 13.20', '01 01.22',
+    '01 02.21', '01 10.13',
+    '01 11.12', '10 01.31',
+    '10 10.22', '10 11.21',
+    '10 12.20'
+  ],
+  other: [ '01.11.21 321', '10.11.12 321' ]
+}
+node sixX.cjs
+sixX: residue, multiplicity, and scalar checks passed
+python3 sixEndpoint.py
+strict cost: False strict 20: False patterns after size check: 32 surviving assignments: 1
+(1, 0, ((2, 0), (1, 1), (0, 1)), ('Qe', 'QQ', 'QJ'))
+strict cost: True strict 20: False patterns after size check: 32 surviving assignments: 0
+strict cost: False strict 20: True patterns after size check: 32 surviving assignments: 0
+OK: at R=17/15, either strengthening excludes all assignments.
+python3 checkE10Labels.py
+139 distinct IDs. Status counts: 98 / 18 / 23.
+Open: QQ k=0 (4), QE k=0 (5), QE k>0 (14).
+This checks the table only. It does not run the source screens.
+node e10/replay.cjs
+Type 0: 630 { double: 312, single: 173, cross: 6, input: 139 }
+Compared all fields for 139 labels: { 'screen-1': 98, 'screen-2': 18, open: 23 }
+Certified leaves (negative, zero slack): 87319 3293

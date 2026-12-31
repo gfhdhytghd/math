@@ -2,6 +2,10 @@
 
 # Math · 数论的 Lean 4 证明
 
+[奇完全数的根基上界 · 两项条件性候选证明](odd-perfect-e6-e10/) 讨论六次与十次分支。部分引理通过 Lean 核验。可先读[两页短稿](odd-perfect-e6-e10/odd-perfect-brief.pdf)。
+
+## 已发表的四项形式化成果
+
 这里收录 [@gfhdhytghd](https://github.com/gfhdhytghd) 在 [Goldbach Proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs) 发表的四项形式化成果。每个目录包含定理原文、证明源码、阅读指引和官方核验摘要。
 
 | 成果 | 结论 | Lean 模块 | 官方提交 |
@@ -13,13 +17,13 @@
 
 ## 如何阅读
 
-每个目录的说明都链接到主定理。主定理文件与同名子目录保留上游的模块路径。四项证明共 250 个 Lean 文件。第二项直接复用第一项的 13 个辅助模块。
+上述四个目录的说明都链接到主定理。主定理文件与同名子目录保留上游的模块路径。四项证明共 250 个 Lean 文件。第二项直接复用第一项的 13 个辅助模块。
 
 四个主定理都通过了 Goldbach CI 的编译和 LECK 内核复核。公理检查只列出 `propext`、`Classical.choice` 和 `Quot.sound`。前三项使用上游的 Dirichlet GRH 定理。各目录的 `verification.json` 记录了直接外部依赖、官方核验摘要和逐文件 SHA-256。
 
 ## 核对源码
 
-在仓库根目录运行以下命令。只需 Python 3.9 或更新版本。
+以下命令只核对上述四项成果。请在仓库根目录运行。只需 Python 3.9 或更新版本。
 
 ```sh
 python3 verify.py

@@ -1,0 +1,5 @@
+# Keep the checksum manifest portable. The pinned source CSV has a final CRLF.
+* text=auto eol=lf
+*.pdf -text
+*.zip -text
+e10-labels.csv -text whitespace=cr-at-eol
