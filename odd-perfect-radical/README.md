@@ -1,0 +1,72 @@
+# 奇完全数的根基上界 · 两个分支的研究进展
+
+[两页汇报 PDF](brief.pdf) · [逐项覆盖表](coverage.csv) · [核对程序](inventory.py) · [Lean 核验记录](lean-check.txt)
+
+设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
+
+* **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。十次上段 T00 的双极点情形全部排除。上游两张表共 8,707 个编号，现有 172 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
+* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。另给出允许有环的主指数限制，以及十二次 Pell 子题的同余条件。
+
+## 原题和工作假设
+
+[Issue 3](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/issues/3) 采用 [未决分组](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/OPEN_CASES.md)、[前置条件](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/PREREQUISITES.md) 和 [逐例任务](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md) 的固定版本。另一分支采用 [被三整除时的共同题设](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-Divisible-by-3/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/START.md) 和 [A、B、C 三个方向](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-Divisible-by-3/tree/5ab07c39652d8378c3469bd34e1c276634ed10bb)。
+
+使用反设 $\operatorname{rad}(N)^2\ge N$。欧拉素数 $q$ 的指数只能为一， $p$ 是唯一给 $q$ 供份的底数， $a=v_p(N)$。写 $F_j(z)=1+z+\cdots+z^{j-1}$， $f=F_3$。一条行 $X^{a_X}$ 给 $Y$ 的份数是 $v_Y(F_{a_X+1}(X))$。表中分配按实际来源计重，每列合计恰为 $a_Y$。
+
+本文是供复核的候选证明。注明使用时，按题设接受 [整数 abc 预印本](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L119-L138) 和 [截断 Vojta 定理 A 预印本](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L223-L289) 为输入。后者逐次用于固定模型。涉及旧题时沿用[上一轮的两项结论与引理](../odd-perfect-e6-e10/)。本文没有独立验证这些外部输入。
+
+## 一　$3\nmid N$ 的无穷子列
+
+取精确素数幂 $Z^4,W^e,p^2,q$， $e=6$ 或 $10$。写 $[X]=\lim\log X/\log W$， $P=[p], Q=[q], R=[Z]$， $r$ 为其余高次底数的根基大小。下列“排除”均指在所列条件下不存在无穷反例子列。
+
+| 分支 | 已有结论 | 仍需处理 |
+| --- | --- | --- |
+| S1a、S1b、S1c、S0a、S0b | [共同曲线](common-curve.md)同时包括 $W,Z,p,q$ 及至少有一份已知曲线输入的普通行 | 各组曲线上的实际分配 |
+| 十次全部 | [大列定理](large-columns.md)将所有给 $Z$ 的普通行和外部高次行加入共同曲线 | 给 $W$ 的其他行及各分配 |
+| T01、T11 | [外部行乘法阶](third-order.md)必须等于指数加一且不被三整除，排除指数无界和 $8,14,20,\ldots$ | 其他固定指数 |
+| T00 | [三进局部计算](three-fibres.md)、[重复份排除](ten-double.md)及[投影](ten-projection.md)合用，双极点全部排除。单极点排除 $4$ 和 $1+1+1+1$ | 单极点的 $3+1,2+2,2+1+1$ |
+| T10、T01 | 双极点排除 $3,2+1$，三条单份有[额外限制](ten-projection.md) | 双极点三条单份与单极点 |
+| T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$ | 见下表 |
+| T11 | [单行两份的双极点](ten-double.md)覆盖全部 420 个相关编号 | 见下表 |
+
+### 两张清单
+
+[不等式及其证明](ten-ledger.md) · [每项状态](coverage.csv) · [整数线性组合证书](certificates.json) · [原表说明](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/cases/README.md)
+
+| 表 | 总数 | 排除单极点 | 排除双极点 | 两者均排除 | 尚缺至少一种 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T20 | 2,000 | 59 | 267 | 50 | 1,950 |
+| T11 | 6,707 | 204 | 915 | 122 | 6,585 |
+| 合计 | 8,707 | 263 | 1,182 | **172** | **8,535** |
+
+两者均排除的编号中，108 个属原表优先项，64 个属原表待证项。两种极点分别计数时可以重叠。`linear` 表示在该极点下每个来源分支都有整数线性组合证书，`proof` 指双极点单行两份的文字证明，`open` 仅表示本次未排除。两个表以外的结论不计进这 172 项。
+
+## 二　$3\nmid N$ 的逐例问题
+
+* [实际分母和常数](finite-core.md)给 $N<2q^6$，并计算 F5、F7 的外部份数。[小分母排除](finite-single.md)给出四类逐例排除，含 $D=z$。在 [F7a 的移位计算](two-share-shift.md)中， $10B^3>zJ$，因而 $J<10^{1/4}z^{26/31}$。
+* [同源两份的有效界](effective-repeat.md)给出全部偶指数的显式塔式上界。数值远超可枚举范围，F5、F7a、F7b 的界内整数仍待排除。
+* [F2 的两条不同高次行](effective-pair.md)给出计算指数上界和有限曲线清单的方法。这里没有运行例外集算法，也没有在每条曲线上得到 $N$ 的上界。E 的其余部分、F2 的逐例排除及 G 的全局合并仍未完成。
+
+## 三　$3\mid N$ 的三个方向
+
+**A · 主指数。** 令 $Y$ 为模三余一的平方底数集合。对 $y\in Y$，令 $d_y$ 为 $Y$ 内整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则主指数 $a$ 有相应上界，允许有向环。特别地，任意固定的 $v_3(N)$ 上界都给出主指数上界。尚无对所有分叉数一致的上界。
+
+[两端根基小的路径](sparse-path.md) · [有环时的主指数](three-large.md) · [相邻行估计](adjacent.md) · [单后继](one-successor.md) · [有界分叉定理](branching.md)
+
+**B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。其余互供、不互供和单行双份分配仍需处理。
+
+**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。尚未排除此分配。
+
+## 复核方法
+
+在本目录用 Python 3.9 或更高版本运行。程序只用标准库和本仓库已有的[精确线性组合核对器](../odd-perfect-e6-e10/research/linear.py)。第一条命令下载两张指定版本原表，先核对 SHA-256，再按原始不等式检查每条证书，最后比对整份覆盖表。可选 `--cases /path/to/cases` 读取本地原表。第二组命令从头搜索并逐字节复核。
+
+~~~sh
+python3 -B inventory.py
+target="$(mktemp -d)"
+python3 -B inventory.py --rebuild "$target"
+cmp coverage.csv "$target/coverage.csv"
+cmp certificates.json "$target/certificates.json"
+~~~
+
+[8 个 Lean 文件](lean/)共核对 48 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

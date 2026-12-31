@@ -1,0 +1,245 @@
+"""Generate and verify exact impossibility certificates for the two decic lists.
+
+Python 3.9+. With --cases provide the upstream cases directory. Without it,
+fetch the two public CSVs from one pinned upstream commit and check their SHA256.
+The verifier does not call a solver and rejects missing cases or subbranches.
+See ten-ledger.md for the mathematical input. All seven variables are nonnegative.
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction as F
+from pathlib import Path
+import sys
+from urllib.request import urlopen
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "odd-perfect-e6-e10" / "research"))
+import linear
+
+PIN = "91ac0a3293c4b66540c807f4924cb69d70a98d2f"
+UPSTREAM = "undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10"
+DIGESTS = {
+    "T20": "086859627d150bc447b71171fdbd39f391cf89bff92d88fb61793d1424040ef1",
+    "T11": "1a8c9c574bf14a0a22ca14d3b8c08ba3590818d4b59ff475ac63eed1ce34e345",
+}
+R, P, w, r, E, x, y = linear.coordinates(7)
+Q, beta, gamma, high = 2*P-w, 10-P, 2*r+E, 4*r+E
+SINGLE_LOW = (0, 0, 0, 1, 1, 1, 2, 3, 3, 3, 4)
+
+
+def require(ok, text):
+    if not ok:
+        raise ValueError(text)
+
+
+def read_cases(directory):
+    labels = []
+    for group, expected in DIGESTS.items():
+        name = group + ".csv"
+        if directory:
+            raw = (directory / name).read_bytes()
+        else:
+            url = f"https://raw.githubusercontent.com/{UPSTREAM}/{PIN}/cases/{name}"
+            with urlopen(url, timeout=40) as response:
+                raw = response.read()
+        require(hashlib.sha256(raw).hexdigest() == expected, name + " SHA256 mismatch")
+        labels.extend(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    require(len(labels) == len({z["id"] for z in labels}) == 8707, "unexpected labels")
+    return labels
+
+
+def partitions(n, maximum):
+    if not n:
+        yield ()
+        return
+    for j in range(1, min(n, maximum) + 1):
+        for rest in partitions(n-j, j):
+            yield (j,) + rest
+
+
+def check_low():
+    for u, target in enumerate(SINGLE_LOW):
+        def bound(p):
+            groups = set(p)
+            return u - 2*len(groups-{1}) - int(1 in groups and 2 not in groups)
+        require(min(map(bound, partitions(u, u))) == target, f"U={u}")
+
+
+def models(z, double):
+    """Yield every s and both sides of (7). Each row is (affine form, strict)."""
+    b, lam, h, c, K, k, i, U = (int(z[key]) for key in
+                                 ("b", "lambda", "h", "c", "K", "k", "i", "U"))
+    g = 2 if z["id"].startswith("T20") else 1
+    KZ = 2-g
+    sources = [(x, z["H_inputs"], k, b)]
+    if b == 1:
+        sources.append((y, z["L_inputs"], i, 1))
+
+    def weight(letter):
+        return sum(v*m.count(letter) for v, m, _, _ in sources)
+
+    def bound(expression):
+        return expression >= 0 if double else expression > 0
+
+    dQ, dJ, dV, dE = map(weight, "QJVE")
+    cofactor = 2*x+2*y-2*R-k-i
+    low = max(0, U-1) if double else SINGLE_LOW[U]
+    rows = [
+        5*R > 11, Q >= 2*R+8+gamma, P <= 10, P+lam <= 4*R,
+        gamma >= F(7, 10), x >= R, x >= y, 4*R >= P+lam+dJ,
+        beta >= dV, high >= K+KZ*R+dE, gamma >= F(2*K, 3)-F(1, 6),
+        gamma+E >= K-F(1, 2), 2*beta >= c,
+    ]
+    if b == 2:
+        rows.append(y <= 0)
+        # ten-double.md disposes of this entire branch, separately from the LP.
+    else:
+        rows.append(y <= r+int(i+k > 0))
+        if U:
+            rows.append(r >= (1 if U >= 2 else F(1, 2)))
+    if U >= 3:
+        rows.append(r >= (1 if U >= 5 else F(1, 2)))
+    if U >= 7 and KZ:
+        rows.append(gamma >= 3)
+    if U >= 7 and K:
+        rows.append(gamma >= F(5, 2))
+    for v, m, j, bz in sources:
+        rows += [2*v >= bz*R+j, v <= R+int(j > 0)+r,
+                 bound(v-(bz-1)*R-max(0, j-1))]
+        if double:
+            rows.append(v >= (bz if bz >= 2 else 0)*R+(j if j >= 2 else 0))
+        if m == "EE":
+            rows.append(gamma >= v*F(5, 4))
+    if "E" in z["H_inputs"]:
+        rows.append(gamma >= x/2+F(7, 20))
+    if g == 2:
+        rows += [2*Q <= 8*R+P, 4*Q <= 20*R+P]
+    else:
+        rows.append(gamma >= R/2+F(7, 20))
+
+    joint = sum((2 if m in {"JV", "VJ"} else int(m in {"VV", "JJ"}))*v
+                for v, m, _, _ in sources)
+    rows.append(bound(6*R+1-2*P-lam-joint))
+    repeated = sum(v for v, m, _, _ in sources if set(m) <= set("QV"))
+    excluded = sum(v for v, m, _, _ in sources if set(m) <= set("JE"))
+    spare = 24-Q+w-(g-1)*R-h-repeated
+    correction = 38-6*P+4*w+4*R-h-lam-K+5*r+E-2*excluded
+    rows += [bound(spare), bound(correction), bound(correction-r+high-cofactor-low)]
+
+    cuts = [("all", [])]
+    if h:
+        d = 22-Q-h
+        rows.append(10*(d-1) >= beta)
+        if h >= 2 and c:
+            rows.append(beta+w >= 2)
+        cuts = [("d", [10*(d-2) >= beta]), ("beta", [9*beta >= 10])]
+    for s in range(g+1):
+        external_A = w-s*R-c
+        fixed = [
+            external_A >= 0, Q >= (g-s)*R+h-c+dQ,
+            high >= external_A+cofactor+low,
+            bound(spare-external_A+r), bound(correction-external_A+r),
+        ]
+        if g == 2 and s:
+            fixed.append(Q <= 2*R+P)
+        for name, extra in cuts:
+            yield f"{s}/{name}", rows+fixed+extra
+
+
+def classify(z):
+    answers = {}
+    for double, tag in ((False, "single"), (True, "double")):
+        if double and z["b"] == "2":
+            answers[tag] = "ten-double.md"
+            continue
+        proofs = {}
+        for key, rows in models(z, double):
+            proof = linear.eliminate(rows)
+            if proof is None:
+                break
+            proofs[key] = {str(i): value for i, value in sorted(proof.items())}
+        else:
+            answers[tag] = proofs
+    return z["id"], answers
+
+
+def check_label(z, answers):
+    require(isinstance(answers, dict) and set(answers) <= {"single", "double"}, z["id"])
+    for tag, answer in answers.items():
+        double = tag == "double"
+        if answer == "ten-double.md":
+            require(double and z["b"] == "2" and z["id"].startswith("T11"), z["id"])
+            continue
+        expected = dict(models(z, double))
+        require(isinstance(answer, dict) and set(answer) == set(expected), z["id"])
+        for key, rows in expected.items():
+            proof = answer[key]
+            require(isinstance(proof, dict) and all(i == str(int(i)) for i in proof), key)
+            linear.validate(rows, {int(i): value for i, value in proof.items()})
+
+
+def unique(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), "duplicate key")
+    return result
+
+
+def verify(labels, proofs):
+    require(set(proofs) <= {z["id"] for z in labels}, "unknown id")
+    stats = Counter()
+    stream = io.StringIO()
+    out = csv.writer(stream, lineterminator="\n")
+    out.writerow(["id", "upstream", "single", "double", "both_excluded"])
+    for z in labels:
+        key = z["id"]
+        ans = proofs.get(key, {})
+        check_label(z, ans)
+        def flag(tag):
+            if tag not in ans:
+                return "open"
+            return "proof" if ans[tag] == "ten-double.md" else "linear"
+        out.writerow([key, z["status"], flag("single"), flag("double"), int(len(ans) == 2)])
+        for part in ("all", z["status"]):
+            group = key[:3], part
+            stats[group, "labels"] += 1
+            for tag in ans:
+                stats[group, tag] += 1
+            stats[group, "both"] += int(len(ans) == 2)
+    for group in DIGESTS:
+        for part in ("all", "priority", "provisional"):
+            print(group, part, *(f"{tag}={stats[(group,part),tag]}"
+                                 for tag in ("labels", "single", "double", "both")))
+    return stream.getvalue()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--cases", type=Path)
+    ap.add_argument("--rebuild", type=Path, help="generate both files in this directory")
+    ap.add_argument("--jobs", type=int, default=4)
+    args = ap.parse_args()
+    check_low()
+    labels = read_cases(args.cases)
+    if args.rebuild:
+        with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+            proofs = {k: a for k, a in pool.map(classify, labels,
+                                                chunksize=12) if a}
+        summary = verify(labels, proofs)
+        args.rebuild.mkdir(parents=True, exist_ok=True)
+        (args.rebuild / "certificates.json").write_text(
+            json.dumps(proofs, separators=(",", ":"), sort_keys=True)+"\n", encoding="utf-8")
+        (args.rebuild / "coverage.csv").write_bytes(summary.encode())
+    else:
+        proofs = json.loads((HERE / "certificates.json").read_text(encoding="utf-8"),
+                            object_pairs_hook=unique)
+        summary = verify(labels, proofs)
+        require((HERE / "coverage.csv").read_bytes() == summary.encode(), "coverage mismatch")
+
+
+if __name__ == "__main__":
+    main()

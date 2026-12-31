@@ -1,0 +1,58 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HeightBudget.lean
+'OddPerfect.HeightBudget.sextic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HeightBudget.decic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HeightBudget.square_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HeightBudget.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HeightBudget.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HeightBudget.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+LargeColumns.lean
+'OddPerfect.LargeColumns.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeColumns.outside_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeColumns.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeColumns.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeColumns.rad_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.LargeColumns.last_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mutual.lean
+'OddPerfect.Mutual.norm_identity' depends on axioms: [propext, Quot.sound]
+'OddPerfect.Mutual.residue' depends on axioms: [propext, Quot.sound]
+'OddPerfect.Mutual.norm_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Mutual.eliminate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Mutual.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Mutual.provider_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PellDirect.lean
+'OddPerfect.PellDirect.half_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellDirect.transforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellDirect.substitute' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellDirect.s_elimination' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellDirect.inverse_test' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellDirect.w_elimination' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellDirect.resultant' depends on axioms: [propext, Quot.sound]
+Shift.lean
+'OddPerfect.Shift.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Shift.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Shift.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Shift.square_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Shift.positive_branch' depends on axioms: [propext, Quot.sound]
+'OddPerfect.Shift.tiny_even' depends on axioms: [propext, Quot.sound]
+TenCap.lean
+'OddPerfect.TenCap.large_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCap.large_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCap.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCap.local_multiplicity' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TenCap.product_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenDouble.lean
+'OddPerfect.TenDouble.repeated_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.qq_positive_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.qq_binary_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.qq_binary_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.local_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.mutual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenDouble.qe_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThirdOrder.lean
+'OddPerfect.ThirdOrder.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThirdOrder.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThirdOrder.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 8 files and audited 48 declarations.
