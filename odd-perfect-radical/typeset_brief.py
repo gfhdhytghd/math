@@ -47,7 +47,11 @@ T11 & 6,707 & 204 & 915 & 122 & 6,585\\
 
 \sect{逐个整数的限制}
 \refnote{finite-core}{丰度积估计}给出 $N<2q^6$。同一条高次行给 $p$ 两份时得到\refnote{effective-repeat}{显式上界}。
-该界远超可枚举范围。两条不同高次行各给一份时，\refnote{effective-pair}{曲线归约}仍留下例外集合与曲线上的整数。全称命题仍未解决。
+该界远超可枚举范围。
+
+F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bmod z$，则\refnote{f7-opposite}{两个余式的消元}给出 $BJ<4.01z^{5/4}$。由 $z>10^{40}$，这个符号下 $\log_z(BJ)\ge1.266$ 的分配全部排除。
+
+两条不同高次行各给一份时，\refnote{effective-pair}{曲线归约}仍留下例外集合与曲线上的整数。全称命题仍未解决。
 \vfill\thinrule
 \refnote{README}{研究目录}\hfill\href{NOTES/coverage.csv}{逐项覆盖表}\hfill\refnote{ten-ledger}{不等式证明}\hfill\href{NOTES/inventory.py}{复核程序}
 
@@ -80,7 +84,7 @@ T11 & 6,707 & 204 & 915 & 122 & 6,585\\
 若 $y^4\mid f(s)$，则固定 $y,v,A,t,J$ 后，\refnote{pell-direct}{同余条件}使 $C$ 至多剩一个候选。仍需排除该候选及其余分配。
 
 \thinrule
-{\color{ash}\small 本稿供复核。8 个 Lean 文件核对 48 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。9 个 Lean 文件核对 56 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

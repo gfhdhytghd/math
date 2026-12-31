@@ -15,7 +15,7 @@
 
 本文是供复核的候选证明。注明使用时，按题设接受 [整数 abc 预印本](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L119-L138) 和 [截断 Vojta 定理 A 预印本](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L223-L289) 为输入。后者逐次用于固定模型。涉及旧题时沿用[上一轮的两项结论与引理](../odd-perfect-e6-e10/)。本文没有独立验证这些外部输入。
 
-## 一　$3\nmid N$ 的无穷子列
+## 一　三不整除 N 时的无穷子列
 
 取精确素数幂 $Z^4,W^e,p^2,q$， $e=6$ 或 $10$。写 $[X]=\lim\log X/\log W$， $P=[p], Q=[q], R=[Z]$， $r$ 为其余高次底数的根基大小。下列“排除”均指在所列条件下不存在无穷反例子列。
 
@@ -29,6 +29,8 @@
 | T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$ | 见下表 |
 | T11 | [单行两份的双极点](ten-double.md)覆盖全部 420 个相关编号 | 见下表 |
 
+[双极点路径的前两步](double-path.md)还给出一个分配限制。固定来源给出的第一条行若带无界的小分母，下一条行对每个固定接收者只能给一份，给这些接收者的输出总大小至多为本行的一半。这里保留了随序列变化的系数。
+
 ### 两张清单
 
 [不等式及其证明](ten-ledger.md) · [每项状态](coverage.csv) · [整数线性组合证书](certificates.json) · [原表说明](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/cases/README.md)
@@ -41,13 +43,14 @@
 
 两者均排除的编号中，108 个属原表优先项，64 个属原表待证项。两种极点分别计数时可以重叠。`linear` 表示在该极点下每个来源分支都有整数线性组合证书，`proof` 指双极点单行两份的文字证明，`open` 仅表示本次未排除。两个表以外的结论不计进这 172 项。
 
-## 二　$3\nmid N$ 的逐例问题
+## 二　三不整除 N 时的逐例问题
 
 * [实际分母和常数](finite-core.md)给 $N<2q^6$，并计算 F5、F7 的外部份数。[小分母排除](finite-single.md)给出四类逐例排除，含 $D=z$。在 [F7a 的移位计算](two-share-shift.md)中， $10B^3>zJ$，因而 $J<10^{1/4}z^{26/31}$。
+* F7a 中若 $u+v+1\equiv0\bmod z$，则[两个平方余式与消元](f7-opposite.md)给出 $BJ<4.01z^{5/4}$。这排除该符号下 $\log_z(BJ)\ge1.266$ 的整个区间。条件只看 $z$ 处，两枚外部素数处的符号任意。
 * [同源两份的有效界](effective-repeat.md)给出全部偶指数的显式塔式上界。数值远超可枚举范围，F5、F7a、F7b 的界内整数仍待排除。
 * [F2 的两条不同高次行](effective-pair.md)给出计算指数上界和有限曲线清单的方法。这里没有运行例外集算法，也没有在每条曲线上得到 $N$ 的上界。E 的其余部分、F2 的逐例排除及 G 的全局合并仍未完成。
 
-## 三　$3\mid N$ 的三个方向
+## 三　三整除 N 时的三个方向
 
 **A · 主指数。** 令 $Y$ 为模三余一的平方底数集合。对 $y\in Y$，令 $d_y$ 为 $Y$ 内整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则主指数 $a$ 有相应上界，允许有向环。特别地，任意固定的 $v_3(N)$ 上界都给出主指数上界。尚无对所有分叉数一致的上界。
 
@@ -69,4 +72,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[8 个 Lean 文件](lean/)共核对 48 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[9 个 Lean 文件](lean/)共核对 56 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

@@ -128,7 +128,7 @@ $$
                 t\le r\le R-1/3<R-\eta.
 $$
 
-用[曲线扩充第一条件](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/PREREQUISITES.md#4-fixed-curves--同曲线与扩充)于 $Z\mid F_{a+1}(T)$ 得 $T$ 入曲线。也可直接在[共同曲线第 4 节](common-curve.md)把 $f$ 换成 $F_{a+1}$，其无重根且常数项为一，故 $T F'_{a+1}/F_{a+1}$ 的映射次数是 $a$。这给出相同的 $R\le t+\eta$ 反证。
+用[曲线扩充第一条件](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/PREREQUISITES.md#4-fixed-curves--同曲线与扩充)于 $Z\mid F_{a+1}(T)$ 得 $T$ 入曲线。也可直接在[共同曲线第 4 节](common-curve.md)把 $f$ 换成 $F_{a+1}$，其无重根且常数项为一，故 $`T F'_{a+1}/F_{a+1}`$ 的映射次数是 $a$。这给出相同的 $R\le t+\eta$ 反证。
 
 ## 5. 普通行未上曲线时的根基下界
 
