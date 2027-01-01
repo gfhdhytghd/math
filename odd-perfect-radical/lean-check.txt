@@ -16,6 +16,7 @@ BinaryExits.lean
 CommonZero.lean
 'OddPerfect.CommonZero.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.CommonZero.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.common_order' depends on axioms: [propext, Quot.sound]
 Eleven.lean
@@ -151,6 +152,15 @@ SixDegrees.lean
 'OddPerfect.SixDegrees.four_types' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixDegrees.only_large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixDegrees.no_triple_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixThreefold.lean
+'OddPerfect.SixThreefold.identity' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixThreefold.cap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.cap_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.no_higher_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.no_higher_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.derivative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.unramified_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixThreefold.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 SixUnramified.lean
 'OddPerfect.SixUnramified.unequal_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixUnramified.opposite_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -244,4 +254,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 28 files and audited 217 declarations.
+Verified 29 files and audited 226 declarations.
