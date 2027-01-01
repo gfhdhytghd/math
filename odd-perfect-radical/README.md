@@ -61,9 +61,13 @@
 
 **A · 主指数。** 令 $Y$ 为模三余一的平方底数集合。对 $y\in Y$，令 $d_y$ 为 $Y$ 内整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则主指数 $a$ 有相应上界，允许有向环。特别地，任意固定的 $v_3(N)$ 上界都给出主指数上界。还可按每条边所给底数的相对对数计权。[按大小计算的分叉定理](branch-weight.md)证明，若 $a$ 无界，则每行保留最大的一个输出、全图再保留任意固定 $k$ 个额外输出后，剩余输出的乘积仍至少为 $p^{c_k a}$，其中 $c_k>0$。尚无对所有分叉数一致的上界。
 
+在 $p\ne3,\ a\to\infty$ 时，令 $S$ 为 $Y$ 中整除 $q+1$ 的底数。对任意固定正步数，从 $S$ 出发且回到 $S$ 的[游走终点](three-no-shortcut.md)都满足 $\log y=o(\log q)$。还可把同一条平方行给 $p$ 和 $S$ 的份额[合并估计](three-edge-cost.md)。若 $\log\max Y$ 至少为 $\log q$ 的固定正比例，则 $\log N/\log q\to\infty$。
+
 [两端根基小的路径](sparse-path.md) · [有环时的主指数](three-large.md) · [相邻行估计](adjacent.md) · [单后继](one-successor.md) · [有界分叉定理](branching.md)
 
 **B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
+
+[二进圆上的传递](three-annulus.md)排除了全路径都代数依赖于互供对时的高次来源。再处理独立坐标，得到[两步路径定理](three-two-steps.md)。若高次行 $H^e$ 给一条新的平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，则在这样的无穷反例子列上最终只有 $e=4,6$。若 $e=6$，还有 $5/4\le\lim\log_p y\le3/2$，这里先取极限存在的子列。对于固定的 $C$，满足 $y\le Cp$ 的此类互供反例只有有限多个。
 
 **C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[二阶整除式](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。全部分配仍未排除。
 
@@ -79,4 +83,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[20 个 Lean 文件](lean/)共核对 137 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[21 个 Lean 文件](lean/)共核对 148 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

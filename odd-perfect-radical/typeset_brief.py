@@ -74,15 +74,19 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 
 \textbf{有限性。}在截断 Vojta 定理 A 下，若互供反例有无穷多个，则\refnote{three-return}{最短返回长度}和 $\log N/\log p$、$|Y|$、$\nu$ 都趋于无穷。每个固定的 $\nu$ 上界只容许有限多个互供反例，仍须排除这些例外。
 
+\textbf{两步来源。}若高次行 $H^e$ 给另一条平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，在无穷反例子列上\refnote{three-two-steps}{最终只剩 $e=4,6$}。其中 $e=6$ 时，$\log_p y$ 的极限点都在 $[5/4,3/2]$。
+
 \sect{A\quad 主指数与分叉}
-采用第 1 页的预印本输入。若 $a$ 无界，在 $Y$ 内每行保留最大的一个输出，全图再保留固定 $k$ 个输出后，\refnote{branch-weight}{剩余输出的乘积}仍至少为 $p^{c_k a}$，其中 $c_k>0$。允许有向环。主指数的统一上界尚待证明。
+采用第 1 页的预印本输入。若 $a$ 无界，在 $Y$ 内每行保留最大的一个输出，全图再保留固定 $k$ 个输出后，\refnote{branch-weight}{剩余输出的乘积}仍至少为 $p^{c_k a}$，其中 $c_k>0$。允许有向环。
+
+若 $p\ne3$ 且 $a\to\infty$，取 $S=\{y\in Y:y\mid q+1\}$。在 $Y$ 内从 $S$ 出发，走固定正步数后回到 $S$，则\refnote{three-no-shortcut}{终点的对数}为 $o(\log q)$。主指数的统一上界尚待证明。
 
 \sect{C\quad 十二次 Pell 分配}
 在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，\refnote{pell-quotient}{模 $C^2$ 消元}给出 $t>0.82 y^{17/39}$ 和 $C<0.004y^{29/9}$。
 外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。另有\refnote{pell-direct}{直接供给的同余限制}。全部分配仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。20 个 Lean 文件核对 137 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。21 个 Lean 文件核对 148 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

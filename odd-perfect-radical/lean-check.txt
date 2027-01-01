@@ -133,6 +133,18 @@ ThirdOrder.lean
 'OddPerfect.ThirdOrder.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeEdges.lean
+'OddPerfect.ThreeEdges.tangent' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.plus' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.minus' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.norm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.plus_disc' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.minus_disc' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeEdges.at_least_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeEdges.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeEdges.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeEdges.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeEdges.max_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
 TorusLift.lean
 'OddPerfect.TorusLift.difference' depends on axioms: [propext, Quot.sound]
 'OddPerfect.TorusLift.double_step' depends on axioms: [propext, Quot.sound]
@@ -156,4 +168,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 20 files and audited 137 declarations.
+Verified 21 files and audited 148 declarations.
