@@ -41,6 +41,18 @@ LargeColumns.lean
 'OddPerfect.LargeColumns.third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.LargeColumns.rad_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.LargeColumns.last_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainUnits.lean
+'OddPerfect.MainUnits.disk_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.disk_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.disk_seven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.disk_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.disk_eleven_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.square_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.degree_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.high_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.two_entrances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.single_entrance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MainUnits.repeat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 MixedShares.lean
 'OddPerfect.MixedShares.pair13' depends on axioms: [propext, Quot.sound]
 'OddPerfect.MixedShares.pair23a' depends on axioms: [propext, Quot.sound]
@@ -134,6 +146,19 @@ SixUnramified.lean
 'OddPerfect.SixUnramified.bad_Z' depends on axioms: [propext, Quot.sound]
 'OddPerfect.SixUnramified.second_mod' depends on axioms: [propext]
 'OddPerfect.SixUnramified.second_factor' depends on axioms: [propext]
+SixWindow.lean
+'OddPerfect.SixWindow.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.directions' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixWindow.smallest_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.one_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixWindow.common_square' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixWindow.derivative_bound' depends on axioms: [propext]
 TenCap.lean
 'OddPerfect.TenCap.large_p' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TenCap.large_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,4 +214,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 23 files and audited 167 declarations.
+Verified 25 files and audited 190 declarations.
