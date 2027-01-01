@@ -106,27 +106,27 @@ def mod_three(p, sign):
                for (a, b, c, d, n), v in p.items()) % 3
 
 
-def bound(poly, scale, vertices):
+def bound(poly, scale, vertices, log_floor=288):
     """Each exponent is affine. Round every term up to a dyadic bound."""
     total = 0
     for (a, b, c, h), v in poly.items():
         exponent = max(a + b*x + c*y + h*(F(5, 2)-x-y) for x, y in vertices)
         require(exponent < 0, f"nonnegative exponent {exponent}")
-        gain = min(BITS, (-288*exponent) // 1)
+        gain = min(BITS, (-log_floor*exponent) // 1)
         total += abs(v) << (BITS-gain)
     return F(total, scale << BITS)
 
 
-def verify(path):
+def verify(path, regions=cells, log_floor=288):
     table = read_table(path)
-    require(set(table) == {label for label, _, _ in cells()}, "wrong set of cells")
+    require(set(table) == {label for label, _, _ in regions()}, "wrong set of cells")
     print("cell  terms  expanded  mod3  upper_bound")
-    for label, sign, vertices in cells():
+    for label, sign, vertices in regions():
         p = table[label]
         r = mod_three(p, sign)
         require(r, f"{label} vanishes modulo three")
         poly, scale = expand(p, sign)
-        upper = bound(poly, scale, vertices)
+        upper = bound(poly, scale, vertices, log_floor)
         require(upper < F(1, 2), f"{label} insufficient bound {upper}")
         limit = -((-1000000 * upper) // 1)
         print(f"{label:4} {len(p):6} {len(poly):9} {r:5}  {limit}/1000000")

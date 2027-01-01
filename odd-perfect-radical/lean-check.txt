@@ -28,6 +28,17 @@ Eleven.lean
 'OddPerfect.Eleven.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+F7Residual.lean
+'OddPerfect.F7Residual.liftOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7Residual.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7Residual.difference' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F7Residual.nonzero' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F7Residual.noLCopy' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F7Residual.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7Residual.signNorm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F7Residual.oppositeNorm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F7Residual.returnModSquare' depends on axioms: [propext]
+'OddPerfect.F7Residual.fifthBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
 F7a.lean
 'OddPerfect.F7a.core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.F7a.product' depends on axioms: [propext]
@@ -291,4 +302,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 33 files and audited 259 declarations.
+Verified 34 files and audited 269 declarations.

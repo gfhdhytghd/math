@@ -1,5 +1,7 @@
 # F7a　两条平方行分别给一份、两份的逐例排除
 
+[扩大后的证明](f7-pair.md)去掉了本篇所用的乘积界，也放宽了外部指数和来源条件。下文保留原版独立证明和复算方法。
+
 **定理。** [Issue 3 的 F7a](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md#f7a--a-specific-remaining-family--一组可直接接手的整数条件) 没有解。这里采用该题设给出的 $BJ<z^{45/31}$。以下证明对每个整数成立，覆盖 $u<z$ 和 $u\ge z$，也覆盖两种根的选择。除使用两条指定外部行来界定 $z$，不需要知道 $R,S$ 在 $B,J$ 内分别出现多少次，也不需要它们各自的符号条件。
 
 证明分为一个大小估计和一个有限的多项式检验。检验用[整数系数表](f7a-polynomials.csv)及[标准库程序](check_f7a.py)。在本目录运行

@@ -42,12 +42,11 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \textbf{范围。}这 1,281 个编号包括 715 个优先项和 566 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
-\refnote{finite-core}{丰度积估计}给出 $N<2q^6$。同一条高次行给 $p$ 两份时得到\refnote{effective-repeat}{显式上界}。
-该界远超可枚举范围。
+\textbf{\refnote{f7-pair}{F7a 已逐例排除。}}去掉原题的余因子乘积界后，两种符号下依然得到非零整数的绝对值小于一的矛盾。\href{NOTES/check_f7_pair.py}{复核程序}检查了 23 个区域。
 
-\textbf{\refnote{f7a}{F7a 已逐例排除。}}在原题 $f(u)=Bz,\ f(v)=Jz^2$ 等式及 $BJ<z^{45/31}$ 下，两个符号均产生非零整数的绝对值小于一的矛盾。\href{NOTES/check_f7a.py}{复核程序}逐项检验 14 个区域。F5 和 F7b 仍待排除。
+\textbf{F7b。}若欧拉行给 $z$ 一份、外部高次行共给两份，剩余分配的外部来源只能是\refnote{f7-external}{两条不同的四次行}，满足 $F_5(R)=bz^2,\ F_5(S)=cu$。这里 $u^2$ 给 $z$ 一份。
 
-两条不同高次行各给一份时，\refnote{effective-pair}{曲线归约}仍留下例外集合与曲线上的整数。全称命题仍未解决。
+同一高次行给 $p$ 两份时有\refnote{effective-repeat}{显式上界}。F5、F7b 和\refnote{effective-pair}{两条行各给一份}仍有未决情况。全称命题仍未解决。
 \vfill\thinrule
 \refnote{README}{研究目录}\hfill\href{NOTES/coverage.csv}{逐项覆盖表}\hfill\refnote{ten-ledger}{不等式证明}\hfill\href{NOTES/inventory.py}{复核程序}
 
@@ -86,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。33 个 Lean 文件核对 259 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。34 个 Lean 文件核对 269 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
