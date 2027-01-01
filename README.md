@@ -2,7 +2,7 @@
 
 # Math · 数论的 Lean 4 证明
 
-[奇完全数的根基上界 · 两个分支的进展](odd-perfect-radical/) 收录欧拉行给一份时[行长五的全部逐例排除](odd-perfect-radical/f5-triple.md)及[行长七中外部高次行给两份的排除](odd-perfect-radical/f7-two-columns.md)，另有无穷子列的条件性结论和 8,707 个编号的[逐项核对](odd-perfect-radical/coverage.csv)。全称命题仍未解决。可直接阅读[两页汇报](odd-perfect-radical/brief.pdf)。
+[奇完全数的根基上界 · 两个分支的进展](odd-perfect-radical/) 收录欧拉行给一份时[行长五](odd-perfect-radical/f5-triple.md)和[行长七](odd-perfect-radical/f7-complete.md)的全部逐例排除，另有无穷子列的条件性结论和 8,707 个编号的[逐项核对](odd-perfect-radical/coverage.csv)。全称命题仍未解决。可直接阅读[两页汇报](odd-perfect-radical/brief.pdf)。
 
 [奇完全数的根基上界 · 两项条件性候选证明](odd-perfect-e6-e10/) 讨论六次与十次分支。部分引理通过 Lean 核验。可先读[两页短稿](odd-perfect-e6-e10/odd-perfect-brief.pdf)。
 

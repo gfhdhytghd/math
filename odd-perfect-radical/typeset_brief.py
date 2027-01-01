@@ -22,7 +22,7 @@ $q\mid\sigma(p^a)$，其中 $a=v_p(N)$。称 $X$ 给 $Y$ 的份数为 $v_Y(\sigm
 
 \sect{无穷反例子列的限制}
 按\href{TASK/issues/3}{原题第 3 号问题}的归约，取 $p^2,Z^4,W^e$ 恰好整除 $N$，$e=6$ 或 $10$。
-记 $J=(1+Z+Z^2+Z^3+Z^4)/p$。
+记 $J=(1+Z+Z^2+Z^3+Z^4)/p$，$A=(p^2+p+1)/q$。
 按题设接受整数 abc 和截断 Vojta 的预印本结论。
 
 \textbf{六次。}\refnote{six-simple}{S1a}、\refnote{six-window}{S1b}、\refnote{six-last}{S1c} 的双极点均已排除。单极点下给 $Z,W$ 供份的行\refnote{six-degrees}{都在共同曲线上}，外部高次行的\refnote{six-orders}{指数 $a$ 有界且 $3\nmid a+1$}。S0b 中若 $W^3\mid F_5(Z)$，则\refnote{six-threefold}{双极点排除}，单极点且 $Z^2\mid G$ 时\refnote{six-local-three}{有 $Q<4R$}，故 $47/20<R<3$。
@@ -42,11 +42,11 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \textbf{范围。}这 1,281 个编号包括 715 个优先项和 566 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
-\textbf{欧拉行给 $z$ 一份。}行长五的\refnote{f5-triple}{全部六种分配均已逐例排除}。行长七已排除\refnote{f7-two-columns}{外部高次行给 $z$ 两份的全部分配}，包括 F7a。
+\textbf{同一条行给 $p$ 两份。}写 $1+z+\cdots+z^{n-1}=Lp^2$，$t=v_z(q+1)$。在原题 $z\nmid A$ 的条件下，$t=1$ 时\refnote{f5-triple}{行长五}与\refnote{f7-complete}{行长七}的全部分配均已逐例排除。
 
-行长五最后一项满足 $f(y)=Jz^3$。由一个六的倍数得 $JL>35z$，再用 135 个区域的整数检验和\refnote{finite-descent}{单素数分母递降}得到矛盾。这里 $f(y)=y^2+y+1$。
+行长五用到\refnote{finite-descent}{单素数分母递降}。行长七用 182 个区域证明\refnote{f7-height}{分母小于 $0.8z^{5/2}$}，并证明\refnote{f7-three-inputs}{给三份的平方行必须从外部收份}。两项逐例结论都无需 abc 或 Vojta。
 
-行长五的 $t=0$、F7b 的其余分配和\refnote{effective-pair}{两条行各给一份}仍未全部排除。
+尚须处理 $t=0$、\refnote{effective-pair}{两条行各给一份}及其他剩余分支。
 \vfill\thinrule
 \refnote{README}{研究目录}\hfill\href{NOTES/coverage.csv}{逐项覆盖表}\hfill\refnote{ten-ledger}{不等式证明}\hfill\href{NOTES/inventory.py}{复核程序}
 
@@ -85,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。40 个 Lean 文件核对 315 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。41 个 Lean 文件核对 324 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
