@@ -5,7 +5,7 @@
 设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
 
 * **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。十次上段 T00 的双极点情形全部排除。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 172 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
-* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。另给出允许有环的主指数限制，以及十二次 Pell 子题的同余条件。
+* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。进一步，按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。
 
 ## 原题和工作假设
 
@@ -22,7 +22,7 @@
 | 分支 | 已有结论 | 仍需处理 |
 | --- | --- | --- |
 | S1a、S1b、S1c、S0a、S0b | [共同曲线](common-curve.md)同时包括 $W,Z,p,q$ 及至少有一份已知曲线输入的普通行 | 各组曲线上的实际分配 |
-| 十次全部 | [大列定理](large-columns.md)将所有给 $Z$ 的普通行和外部高次行加入共同曲线 | 给 $W$ 的其他行及各分配 |
+| 十次全部 | [大列定理](large-columns.md)将所有给 $Z$ 的普通行和外部高次行加入共同曲线 | [十一进次数界](eleven-clusters.md)在不分歧且约化良好时加强部分区间。其他局部情形及各分配仍待排除 |
 | T01、T11 | [外部行乘法阶](third-order.md)必须等于指数加一且不被三整除，排除指数无界和 $8,14,20,\ldots$。T01 的三条单份及单条三份中[进一步只剩四次、六次](t01-index.md) | 其余外部指数与分配 |
 | T00 | [三进局部计算](three-fibres.md)、[重复份排除](ten-double.md)及[投影](ten-projection.md)合用，双极点全部排除。单极点排除 $4$ 和 $1+1+1+1$ | 单极点的 $3+1,2+2,2+1+1$ |
 | T10、T01 | 双极点排除 $3,2+1$，三条单份有[额外限制](ten-projection.md) | T10 这两种极端拆分中[还有来源限制](t11-source.md)。双极点三条单份与单极点仍待排除 |
@@ -56,7 +56,7 @@
 
 [两端根基小的路径](sparse-path.md) · [有环时的主指数](three-large.md) · [相邻行估计](adjacent.md) · [单后继](one-successor.md) · [有界分叉定理](branching.md)
 
-**B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。其余互供、不互供和单行双份分配仍需处理。
+**B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
 
 **C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。尚未排除此分配。
 
@@ -72,4 +72,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[13 个 Lean 文件](lean/)共核对 81 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[15 个 Lean 文件](lean/)共核对 98 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

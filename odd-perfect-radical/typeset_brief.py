@@ -72,8 +72,9 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 \]
 这排除了 $\nu=2,4$ 的这类分配。该结论使用 Ochem 与 Rao 的指数下界，无需 abc 或 Vojta。
 
-\textbf{证明要点。}对互供对子下降，得到 $p^2+p+s^2+s+1=5ps$。
-因此 $s/p$ 落在两个窄区间之一，且 $q<1.67p$。两个模 $p$ 的三次单位根限制了 $t$ 的剩余类，给出 $t>2.74p$。逐项核对高次行给出的份数，可排除 $s,t$ 互相给份。若 $Y$ 至多含四个底数，只剩一个新底数可以同时给 $s,t$ 供份。再次使用下降等式和模 $p$ 的余式即可排除最后的互供对子。
+\textbf{追溯输入。}由\refnote{three-maximum}{最大底数的估计}，高次行向所有不小于 $p/5$ 的底数合计只给一份。接收者 $v$ 满足 $0\le \max Y-v<10^{-19}p$，且 $v\ne s$。因此 $s$ 的第二份必由 $Y$ 中另一条平方行提供。
+
+\textbf{有限性。}在截断 Vojta 定理 A 下，若互供反例有无穷多个，则\refnote{three-return}{最短返回长度}和 $\log N/\log p$、$|Y|$、$\nu$ 都趋于无穷。每个固定的 $\nu$ 上界只容许有限多个互供反例，仍须排除这些例外。
 
 \sect{A\quad 主指数与分叉}
 令 $d_y$ 为 $Y$ 中整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则\refnote{branching}{主指数 $a$ 有相应上界}，允许有向环。这一论证使用第 1 页的预印本输入。分叉数无界时还需新估计。
@@ -83,7 +84,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 若 $y^4\mid f(s)$，则固定 $y,v,A,t,J$ 后，\refnote{pell-direct}{同余条件}使 $C$ 至多剩一个候选。仍需排除该候选及其余分配。
 
 \thinrule
-{\color{ash}\small 本稿供复核。13 个 Lean 文件核对 81 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。15 个 Lean 文件核对 98 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

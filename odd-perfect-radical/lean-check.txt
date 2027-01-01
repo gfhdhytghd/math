@@ -4,6 +4,15 @@ CommonZero.lean
 'OddPerfect.CommonZero.large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.common_order' depends on axioms: [propext, Quot.sound]
+Eleven.lean
+'OddPerfect.Eleven.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.local_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.local_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.orders' depends on axioms: [propext, Quot.sound]
+'OddPerfect.Eleven.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.Eleven.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
 HeightBudget.lean
 'OddPerfect.HeightBudget.sextic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.HeightBudget.decic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,6 +43,16 @@ Mutual.lean
 'OddPerfect.Mutual.eliminate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Mutual.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Mutual.provider_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MutualReturn.lean
+'OddPerfect.MutualReturn.six_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.single_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.close_to_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.pair_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.root_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.MutualReturn.root_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
 OddRotation.lean
 'OddPerfect.OddRotation.sign_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.OddRotation.odd_block' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -93,4 +112,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 13 files and audited 81 declarations.
+Verified 15 files and audited 98 declarations.
