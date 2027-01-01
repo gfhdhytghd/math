@@ -4,7 +4,7 @@
 
 设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
 
-* **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。十次上段 T00 的双极点情形全部排除。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 172 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
+* **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。十次上段 T00 的双极点情形全部排除。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 907 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
 * **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。进一步，按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。
 
 ## 原题和工作假设
@@ -26,22 +26,22 @@
 | T01、T11 | [外部行乘法阶](third-order.md)必须等于指数加一且不被三整除，排除指数无界和 $8,14,20,\ldots$。T01 的三条单份及单条三份中[进一步只剩四次、六次](t01-index.md) | 其余外部指数与分配 |
 | T00 | [三进局部计算](three-fibres.md)、[重复份排除](ten-double.md)及[投影](ten-projection.md)合用，双极点全部排除。单极点排除 $4$ 和 $1+1+1+1$ | 单极点的 $3+1,2+2,2+1+1$ |
 | T10、T01 | 双极点排除 $3,2+1$，三条单份有[额外限制](ten-projection.md) | T10 这两种极端拆分中[还有来源限制](t11-source.md)。双极点三条单份与单极点仍待排除 |
-| T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$。[两份均来自 q + 1](t20-source.md) | 见下表 |
+| T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$。[两份均来自 q + 1](t20-source.md)。另有[单极点的例外盘](t20-disks.md)和[双极点的等号](t20-laurent.md) | 见下表 |
 | T11 | [单行两份的双极点](ten-double.md)覆盖全部 420 个相关编号。另有[两条单份时的来源定理](t11-source.md) | 见下表 |
 
-**双极点路径。** 从[小分母表示](double-path.md)出发，用[奇阶旋转引理](odd-rotation.md)证明[两条中间行也可固定](balanced-roots.md)。这适用于有向路径的两个端点已经固定的情形。另有[后续两层的总量下界](first-layer.md)。更长路径和无界幂覆盖尚待处理。
+**双极点路径。** 从[小分母表示](double-path.md)出发，用[奇阶旋转引理](odd-rotation.md)证明[两条中间行也可固定](balanced-roots.md)。这适用于有向路径的两个端点已经固定的情形。另有[后续两层的总量下界](first-layer.md)。[环面轨道引理](torus-orbit.md)给出每一层上全部根的共轭性。由此证明[小于接收者的平方来源](torus-descent.md)不需要更高次的幂覆盖。对[四次、六次来源](torus-shares.md)，若其大小严格小于接收者的一半，也有同一结论。一般路径和无界幂覆盖尚待处理。
 
 ### 两张清单
 
-[不等式及其证明](ten-ledger.md) · [同列混合份数](mixed-shares.md) · [每项状态](coverage.csv) · [整数线性组合证书](certificates.json) · [原表说明](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/cases/README.md)
+[不等式及其证明](ten-ledger.md) · [同列混合份数](mixed-shares.md) · [从 J 收份的整数余式](j-share.md) · [每项状态](coverage.csv) · [整数线性组合证书](certificates.json) · [原表说明](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/cases/README.md)
 
 | 表 | 总数 | 排除单极点 | 排除双极点 | 两者均排除 | 尚缺至少一种 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| T20 | 2,000 | 59 | 275 | 50 | 1,950 |
-| T11 | 6,707 | 204 | 926 | 122 | 6,585 |
-| 合计 | 8,707 | 263 | 1,201 | **172** | **8,535** |
+| T20 | 2,000 | 813 | 964 | 657 | 1,343 |
+| T11 | 6,707 | 333 | 1,152 | 250 | 6,457 |
+| 合计 | 8,707 | 1,146 | 2,116 | **907** | **7,800** |
 
-两者均排除的编号中，108 个属原表优先项，64 个属原表待证项。两种极点分别计数时可以重叠。`linear` 表示在该极点下每个来源分支都有整数线性组合证书，`proof` 指双极点单行两份的文字证明，`open` 仅表示本次未排除。两个表以外的结论不计进这 172 项。
+两者均排除的编号中，450 个属原表优先项，457 个属原表待证项。两种极点分别计数时可以重叠。`linear` 表示在该极点下每个来源分支都有整数线性组合证书，`proof` 指双极点单行两份的文字证明，`open` 仅表示本次未排除。两个表以外的结论不计进这 907 项。
 
 ## 二　三不整除 N 时的逐例问题
 
@@ -58,7 +58,7 @@
 
 **B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
 
-**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[模 $C^2$ 的消元](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。全部分配仍未排除。
+**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[二阶整除式](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。全部分配仍未排除。
 
 ## 复核方法
 
@@ -72,4 +72,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[16 个 Lean 文件](lean/)共核对 102 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[18 个 Lean 文件](lean/)共核对 114 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

@@ -3,7 +3,8 @@
 Python 3.9+. With --cases provide the upstream cases directory. Without it,
 fetch the two public CSVs from one pinned upstream commit and check their SHA256.
 The verifier does not call a solver and rejects missing cases or subbranches.
-See ten-ledger.md, mixed-shares.md and the two source notes for the input. All seven variables are nonnegative.
+See ten-ledger.md, mixed-shares.md, t20-disks.md, t20-laurent.md, j-share.md
+and the two source notes for the input. All seven variables are nonnegative.
 """
 import argparse
 import csv
@@ -75,7 +76,7 @@ def check_low():
 
 
 def models(z, double):
-    """Yield every s and both sides of (7). Each row is (affine form, strict)."""
+    """Yield all the cases of the disjunctive bounds. Rows are (form, strict)."""
     b, lam, h, c, K, k, i, U = (int(z[key]) for key in
                                  ("b", "lambda", "h", "c", "K", "k", "i", "U"))
     g = 2 if z["id"].startswith("T20") else 1
@@ -142,6 +143,33 @@ def models(z, double):
         if h >= 2 and c:
             rows.append(beta+w >= 2)
         cuts = [("d", [10*(d-2) >= beta]), ("beta", [9*beta >= 10])]
+
+    def split(choices):
+        return [(p + "/" + q, left + right)
+                for p, left in cuts for q, right in choices]
+
+    if g == 2:
+        cap = 10*R+2*P
+        names = [m for _, m, _, _ in sources]
+        if double:
+            # t20-laurent.md (1). The upper bound on 2Q is common.
+            cuts = split([("cap", [3*Q <= cap]),
+                          ("monomial", [P > 3*R, 2*Q >= 8*R+P])])
+        elif ({"QQ", "QJ", "JQ"}.intersection(names) or
+              sum(m.count("J") for m in names) >= 2):
+            rows.append(3*Q < cap)
+        else:
+            # A violation requires an exceptional large-p disk.
+            cuts = split([("cap", [3*Q < cap]), ("disk", [3*Q >= 16*R])])
+
+    if b == 1:
+        # j-share.md applies in either orientation.
+        for key, payer, other in (("H", x, y), ("L", y, x)):
+            if "J" in z[key+"_inputs"]:
+                rows.append(2*Q <= 15*R-4*payer)
+                cuts = split([(key+"-size", [Q <= 7*R-2*payer]),
+                              (key+"-cross", [other >= P+payer-3*R])])
+
     # t20-source.md and t11-source.md settle the other s directly.
     allow_one = g == 1 and b == 2 and U <= 5
     for s in range(1 + int(allow_one)):

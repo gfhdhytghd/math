@@ -108,6 +108,20 @@ ThirdOrder.lean
 'OddPerfect.ThirdOrder.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThirdOrder.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+TorusLift.lean
+'OddPerfect.TorusLift.difference' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TorusLift.double_step' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TorusLift.half_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwentyRefined.lean
+'OddPerfect.TwentyRefined.exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwentyRefined.laurent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwentyRefined.monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TwentyRefined.remainder' depends on axioms: [propext]
+'OddPerfect.TwentyRefined.constant_term' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TwentyRefined.complement' depends on axioms: [propext]
+'OddPerfect.TwentyRefined.integer_shift' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TwentyRefined.norm_shift' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TwentyRefined.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 TwoSources.lean
 'OddPerfect.TwoSources.t20_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t20_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -117,4 +131,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 16 files and audited 102 declarations.
+Verified 18 files and audited 114 declarations.
