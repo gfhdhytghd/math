@@ -3,8 +3,8 @@
 Python 3.9+. With --cases provide the upstream cases directory. Without it,
 fetch the two public CSVs from one pinned upstream commit and check their SHA256.
 The verifier does not call a solver and rejects missing cases or subbranches.
-See ten-ledger.md, mixed-shares.md, t20-disks.md, t20-laurent.md, j-share.md
-and the two source notes for the input. All seven variables are nonnegative.
+See ten-ledger.md for the input and the linked proofs, in particular
+combined-cost.md and simple-shares.md. All seven variables are nonnegative.
 """
 import argparse
 import csv
@@ -14,6 +14,7 @@ import json
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
+from functools import lru_cache
 from pathlib import Path
 import sys
 from urllib.request import urlopen
@@ -75,6 +76,28 @@ def check_low():
         require(min(map(bound, partitions(u, u))) == target, f"U={u}")
 
 
+@lru_cache(None)
+def external_discount(K, count, price, rate):
+    # a+1 is prime for any row costing less than one per W-share.
+    exponents = (4, 6, 10, 12, 16, 18, 22, 28, 30, 36)
+    saved = [F(0)]
+    for a in exponents[:K]:
+        saved.append(saved[-1] + max(0, (2-price*(a-4))/a))
+    slots = 2 if rate == F(1, 3) else 3
+    return max(rate*j + saved[K-j] for j in range(min(K, slots*count)+1))
+
+
+def external_bounds(K, extras):
+    for price in (F(0), F(1, 3), F(1)):
+        target = gamma + price*E
+        yield target >= K-external_discount(K, 0, price, F(1, 3))
+        size = 0
+        for count, item in enumerate(extras, 1):
+            size += item
+            for rate in (F(1, 3), F(1, 2)):
+                yield target >= K+rate*size-external_discount(K, count, price, rate)
+
+
 def models(z, double):
     """Yield all the cases of the disjunctive bounds. Rows are (form, strict)."""
     b, lam, h, c, K, k, i, U = (int(z[key]) for key in
@@ -97,8 +120,7 @@ def models(z, double):
     rows = [
         5*R > 11, Q >= 2*R+8+gamma, P <= 10, P+lam <= 4*R,
         gamma >= F(7, 10), x >= R, x >= y, 4*R >= P+lam+dJ,
-        beta >= dV, high >= K+KZ*R+dE, gamma >= F(2*K, 3)-F(1, 6),
-        gamma+E >= K-F(1, 2), 2*beta >= c,
+        beta >= dV, high >= K+KZ*R+dE, 2*beta >= c,
     ]
     if b == 2:
         rows.append(y <= 0)
@@ -118,6 +140,11 @@ def models(z, double):
                  bound(v-(bz-1)*R-max(0, j-1))]
         if double:
             rows.append(v >= (bz if bz >= 2 else 0)*R+(j if j >= 2 else 0))
+            rows.append(v <= (R if bz == 1 else 0)+int(j == 1)+r)
+        if "J" in m:
+            rows += [10000*v >= 5857*R, 10000*v <= 34143*R]
+        if "V" in m and j:
+            rows += [1000*v >= 527, 1000*v <= 9473]
         if m == "EE":
             rows.append(gamma >= v*F(5, 4))
     if "E" in z["H_inputs"]:
@@ -129,7 +156,7 @@ def models(z, double):
 
     joint = sum((2 if m in {"JV", "VJ"} else int(m in {"VV", "JJ"}))*v
                 for v, m, _, _ in sources)
-    rows.append(bound(6*R+1-2*P-lam-joint))
+    rows.append(6*R+1 > 2*P+lam+joint)
     repeated = sum(v for v, m, _, _ in sources if set(m) <= set("QV"))
     excluded = sum(v for v, m, _, _ in sources if set(m) <= set("JE"))
     spare = 24-Q+w-(g-1)*R-h-repeated
@@ -170,6 +197,22 @@ def models(z, double):
                 cuts = split([(key+"-size", [Q <= 7*R-2*payer]),
                               (key+"-cross", [other >= P+payer-3*R])])
 
+    # Joint costs, with a donor counted once even if it pays several targets.
+    extras = [x]*z["H_inputs"].count("E") + [R]*KZ
+    if b == 1:
+        extras.extend([y]*z["L_inputs"].count("E"))
+        if "J" in z["H_inputs"] and "J" in z["L_inputs"]:
+            rows.append(2*Q <= 15*R-4*x-4*y)
+            cuts = split([("twoa", [Q <= 7*R-2*x-2*y]), ("twob", [P+x <= 3*R])])
+    rows.extend(external_bounds(K, extras))
+    if U >= 7 and extras:
+        cuts = split([("u1", [r >= 2]), ("u2", [gamma >= 2+extras[0]/2])])
+
+    if double and max(i, k) >= 2:
+        # W repeats need disjoint, simple companions. No payer of W can count.
+        single_z = int(lam == 0 and b == 1)
+        rows.append(2*(max(i, k)-single_z*R) <= gamma-K+external_discount(K, 0, F(0), F(1, 3)))
+        rows.append(max(i, k) <= single_z*R+r)
     # t20-source.md and t11-source.md settle the other s directly.
     allow_one = g == 1 and b == 2 and U <= 5
     for s in range(1 + int(allow_one)):

@@ -25,24 +25,22 @@ $q\mid\sigma(p^a)$，其中 $a=v_p(N)$。称 $X$ 给 $Y$ 的份数为 $v_Y(\sigm
 记 $J=(1+Z+Z^2+Z^3+Z^4)/p$。
 按题设接受整数 abc 和截断 Vojta 的预印本结论。
 
-\textbf{六次与十次。}\refnote{common-curve}{共同曲线的论证}将 $W,Z,p,q$ 放到同一条有理曲线上。
-在十次上段，\refnote{large-columns}{所有给 $Z$ 供份的底数}均可加入这条曲线。
-T01 的三条单份和单条三份中，\refnote{t01-index}{给 $Z$ 供份的外部高次行}只能为四次或六次。
+\textbf{六次。}\refnote{six-simple}{S1a 双极点全部排除}。普通平方行最多给 $W$ 三份，外部高次行最多给两份，合计不足六份。S1b、S1c 的双极点分别只剩一种和两种份数分配。单极点仍需处理。
 
 \textbf{十次上段。}T00 的\refnote{ten-double}{双极点情形}全部排除。
 单极点还剩 $3+1,2+2,2+1+1$。在 \refnote{t20-source}{T20 全部编号}及 \refnote{t11-source}{T11 的两条单份}中，均有 $Z\nmid A$，因此 $G=A(q+1)$ 给 $Z$ 的份额都来自 $q+1$。
-T20 还可用\refnote{t20-disks}{单极点的来源限制}、\refnote{t20-laurent}{双极点的等号条件}。两张表都使用\refnote{j-share}{从 $J$ 收份的整数余式}。
+两张表均已计入\refnote{combined-cost}{外部行兼供多列}、\refnote{reciprocal}{互供两行的大小比}及\refnote{simple-shares}{双极点的单份下界}。
 
 \begin{center}\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule 表 & 总数 & 排除单极点 & 排除双极点 & 两者均排除 & 尚缺至少一种\\
-\midrule T20 & 2,000 & 813 & 964 & 657 & 1,343\\
-T11 & 6,707 & 333 & 1,152 & 250 & 6,457\\
-\midrule 合计 & 8,707 & 1,146 & 2,116 & \textbf{907} & 7,800\\
+\midrule T20 & 2,000 & 870 & 1,141 & 746 & 1,254\\
+T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
+\midrule 合计 & 8,707 & 1,226 & 4,243 & \textbf{1,101} & 7,606\\
 \bottomrule
 \end{tabular*}\end{center}
 
-\textbf{范围。}这 907 个编号包括 450 个优先项和 457 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
+\textbf{范围。}这 1,101 个编号包括 614 个优先项和 487 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
 \refnote{finite-core}{丰度积估计}给出 $N<2q^6$。同一条高次行给 $p$ 两份时得到\refnote{effective-repeat}{显式上界}。
@@ -77,14 +75,14 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 \textbf{有限性。}在截断 Vojta 定理 A 下，若互供反例有无穷多个，则\refnote{three-return}{最短返回长度}和 $\log N/\log p$、$|Y|$、$\nu$ 都趋于无穷。每个固定的 $\nu$ 上界只容许有限多个互供反例，仍须排除这些例外。
 
 \sect{A\quad 主指数与分叉}
-令 $d_y$ 为 $Y$ 中整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则\refnote{branching}{主指数 $a$ 有相应上界}，允许有向环。这一论证使用第 1 页的预印本输入。分叉数无界时还需新估计。
+采用第 1 页的预印本输入。若 $a$ 无界，在 $Y$ 内每行保留最大的一个输出，全图再保留固定 $k$ 个输出后，\refnote{branch-weight}{剩余输出的乘积}仍至少为 $p^{c_k a}$，其中 $c_k>0$。允许有向环。主指数的统一上界尚待证明。
 
 \sect{C\quad 十二次 Pell 分配}
 在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，\refnote{pell-quotient}{模 $C^2$ 消元}给出 $t>0.82 y^{17/39}$ 和 $C<0.004y^{29/9}$。
 外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。另有\refnote{pell-direct}{直接供给的同余限制}。全部分配仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。18 个 Lean 文件核对 114 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。19 个 Lean 文件核对 124 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

@@ -88,6 +88,17 @@ Shift.lean
 'OddPerfect.Shift.square_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Shift.positive_branch' depends on axioms: [propext, Quot.sound]
 'OddPerfect.Shift.tiny_even' depends on axioms: [propext, Quot.sound]
+SimpleShares.lean
+'OddPerfect.SimpleShares.simple_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.other_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.decic_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.sextic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.only_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.sextic_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.mixed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SimpleShares.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 TenCap.lean
 'OddPerfect.TenCap.large_p' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TenCap.large_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -131,4 +142,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 18 files and audited 114 declarations.
+Verified 19 files and audited 124 declarations.
