@@ -182,8 +182,32 @@ def models(z, double):
             # t20-laurent.md (1). The upper bound on 2Q is common.
             cuts = split([("cap", [3*Q <= cap]),
                           ("monomial", [P > 3*R, 2*Q >= 8*R+P])])
-        elif ({"QQ", "QJ", "JQ"}.intersection(names) or
-              sum(m.count("J") for m in names) >= 2):
+            # binary-variable.md and qq-derivative.md, conditional on Q>5R.
+            local = [Q > 5*R, 8*P-Q >= 16*R,
+                     2*R+2*(h//2)+int(z["L_inputs"] == "QQ")*2*y <= P]
+            if z["H_inputs"] == "QQ":
+                # x <= R+k would let us include H as well, giving 4R > P.
+                local.append(x > R+k)
+            cuts = split([("five", [Q <= 5*R]), ("above", local)])
+        elif any("J" in m for m in names):
+            # j-disks.md. All Z and p degrees are proportional on the disks.
+            rows.append(3*Q < cap)
+            local = [Q > 5*R, 8*P-Q >= 16*R]
+            if z["L_inputs"] == "QQ":
+                local.append(2*R+2*y < P)
+            above = [("above", local)]
+            if h or k:
+                full = [2*R+2*(h//2)+int(z["L_inputs"] == "QQ")*2*y < P]
+                if z["H_inputs"] == "QQ":
+                    full.append(x > R+k)
+                above = [("W-unit", local+full)]
+                covered = (c or (i and ("J" in names[1] or names[1] == "QQ")) or
+                           (k >= 2 and names[0] == "QQ") or
+                           (h >= 2 and k and names[0] in {"QJ", "JQ", "QQ"}))
+                if not covered:
+                    above.append(("W-large", local+[h*P <= 10*w]))
+            cuts = split([("five", [Q <= 5*R])] + above)
+        elif "QQ" in names:
             rows.append(3*Q < cap)
         else:
             # A violation requires an exceptional large-p disk.

@@ -1,4 +1,18 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BinaryExits.lean
+'OddPerfect.BinaryExits.cancel_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.positive_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.variable_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.lower_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.extra_copy' depends on axioms: [propext, Quot.sound]
+'OddPerfect.BinaryExits.identity' depends on axioms: [propext]
+'OddPerfect.BinaryExits.fourfold' depends on axioms: [propext, Quot.sound]
+'OddPerfect.BinaryExits.vanishing' depends on axioms: [propext]
+'OddPerfect.BinaryExits.j_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.j_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.unit_w_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.unit_w_from_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.BinaryExits.unit_w_from_l' depends on axioms: [propext, Classical.choice, Quot.sound]
 CommonZero.lean
 'OddPerfect.CommonZero.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.CommonZero.large' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -142,4 +156,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 19 files and audited 124 declarations.
+Verified 20 files and audited 137 declarations.

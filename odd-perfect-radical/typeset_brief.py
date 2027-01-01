@@ -29,18 +29,18 @@ $q\mid\sigma(p^a)$，其中 $a=v_p(N)$。称 $X$ 给 $Y$ 的份数为 $v_Y(\sigm
 
 \textbf{十次上段。}T00 的\refnote{ten-double}{双极点情形}全部排除。
 单极点还剩 $3+1,2+2,2+1+1$。在 \refnote{t20-source}{T20 全部编号}及 \refnote{t11-source}{T11 的两条单份}中，均有 $Z\nmid A$，因此 $G=A(q+1)$ 给 $Z$ 的份额都来自 $q+1$。
-两张表均已计入\refnote{combined-cost}{外部行兼供多列}、\refnote{reciprocal}{互供两行的大小比}及\refnote{simple-shares}{双极点的单份下界}。
+在 T20 的\refnote{binary-exits}{双极点}或\refnote{j-disks}{有一份来自 $J$ 的单极点}中，若 $Q>5R$，则\refnote{binary-variable}{有 $8P-Q\ge16R$}。这里 $P,Q,R$ 分别为 $p,q,Z$ 以 $W$ 为底的对数极限。
 
 \begin{center}\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule 表 & 总数 & 排除单极点 & 排除双极点 & 两者均排除 & 尚缺至少一种\\
-\midrule T20 & 2,000 & 870 & 1,141 & 746 & 1,254\\
+\midrule T20 & 2,000 & 1,021 & 1,375 & 926 & 1,074\\
 T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
-\midrule 合计 & 8,707 & 1,226 & 4,243 & \textbf{1,101} & 7,606\\
+\midrule 合计 & 8,707 & 1,377 & 4,477 & \textbf{1,281} & 7,426\\
 \bottomrule
 \end{tabular*}\end{center}
 
-\textbf{范围。}这 1,101 个编号包括 614 个优先项和 487 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
+\textbf{范围。}这 1,281 个编号包括 715 个优先项和 566 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
 \refnote{finite-core}{丰度积估计}给出 $N<2q^6$。同一条高次行给 $p$ 两份时得到\refnote{effective-repeat}{显式上界}。
@@ -82,7 +82,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。另有\refnote{pell-direct}{直接供给的同余限制}。全部分配仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。19 个 Lean 文件核对 124 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。20 个 Lean 文件核对 137 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
