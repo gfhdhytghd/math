@@ -39,7 +39,7 @@ def expand(p, sign):
     return {k: v for k, v in output.items() if v}, 4**(cmax+m)
 
 
-def check(p, sign, vertices, log_floor):
+def check(p, sign, vertices, log_floor, w_bound=None):
     k = (1-sign)//2
     r2 = sum(v * k**b * 0**n for (a, b, c, d, n), v in p.items()) % 2
     r3 = sum(v * k**b * (-sign)**d for (a, b, c, d, n), v in p.items()) % 3
@@ -48,7 +48,8 @@ def check(p, sign, vertices, log_floor):
     require(poly, "empty expansion")
     total = 0
     for (a, b, c, h), v in poly.items():
-        exponent = max(a+b*x+c*y+h*(3-x-y)/2 for x, y in vertices)
+        exponent = max(a+b*x+c*y+h*((3-x-y)/2 if w_bound is None else w_bound)
+                       for x, y in vertices)
         require(exponent < 0, f"nonnegative exponent {exponent}")
         gain = min(200, int(-log_floor*exponent))
         total += abs(v) << (200-gain)

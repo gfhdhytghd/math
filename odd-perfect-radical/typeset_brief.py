@@ -44,7 +44,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \sect{逐个整数的限制}
 \textbf{欧拉行给一份。}若外部高次行给两份，\refnote{f5-two-shares}{行长五}和\refnote{f7-two-columns}{行长七}的所有分配均已逐例排除，包括 F7a。这里的份数指给 $z$ 的输入。
 
-行长五的\refnote{f5-height}{六个区间}给出 $(A+1)L>z^{31/40}$。结合\refnote{f5-singles}{单份行的排除}，$t=1$ 时只剩\refnote{f5-double}{外部给一份的一种分配}和\refnote{f5-no-external-z}{外部不给份的两种分配}。混合分配 $2+1$ 中，\refnote{f5-mixed}{两条外部行均为四次}。
+行长五的\refnote{f5-height}{共同下界}为 $(A+1)L>z^{31/40}$。由\refnote{f5-weight}{分段下界}与\refnote{f5-pair}{混合分配的排除}，$t=1$ 时只剩\refnote{f5-next}{单行给两份或三份}，两类外部输入都只能来自四次行。给两份时 $y<z^{1.084}$。
 
 同一行给 $p$ 两份有\refnote{effective-repeat}{显式上界}。F5、F7b 和\refnote{effective-pair}{两条行各给一份}仍未全部排除。
 \vfill\thinrule
@@ -85,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。37 个 Lean 文件核对 293 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。38 个 Lean 文件核对 300 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
