@@ -28,6 +28,14 @@ Eleven.lean
 'OddPerfect.Eleven.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+F7a.lean
+'OddPerfect.F7a.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7a.product' depends on axioms: [propext]
+'OddPerfect.F7a.input_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7a.norm_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7a.signed_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7a.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F7a.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 HeightBudget.lean
 'OddPerfect.HeightBudget.sextic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.HeightBudget.decic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -283,4 +291,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 32 files and audited 252 declarations.
+Verified 33 files and audited 259 declarations.

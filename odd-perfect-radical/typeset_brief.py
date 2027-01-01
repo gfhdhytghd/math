@@ -45,7 +45,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \refnote{finite-core}{丰度积估计}给出 $N<2q^6$。同一条高次行给 $p$ 两份时得到\refnote{effective-repeat}{显式上界}。
 该界远超可枚举范围。
 
-F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bmod z$，则\refnote{f7-opposite}{两个余式的消元}给出 $BJ<4.01z^{5/4}$。由 $z>10^{40}$，这个符号下 $\log_z(BJ)\ge1.266$ 的分配全部排除。
+\textbf{\refnote{f7a}{F7a 已逐例排除。}}在原题 $f(u)=Bz,\ f(v)=Jz^2$ 等式及 $BJ<z^{45/31}$ 下，两个符号均产生非零整数的绝对值小于一的矛盾。\href{NOTES/check_f7a.py}{复核程序}逐项检验 14 个区域。F5 和 F7b 仍待排除。
 
 两条不同高次行各给一份时，\refnote{effective-pair}{曲线归约}仍留下例外集合与曲线上的整数。全称命题仍未解决。
 \vfill\thinrule
@@ -86,7 +86,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。32 个 Lean 文件核对 252 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。33 个 Lean 文件核对 259 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
