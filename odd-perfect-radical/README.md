@@ -107,6 +107,7 @@
 * [实际分母和常数](finite-core.md)给 $N<2q^6$，并计算 F5、F7 的外部份数。[小分母排除](finite-single.md)给出四类逐例排除，含 $D=z$。
 * 原版 F7a 证明的两个前置界为[移位计算](two-share-shift.md)的 $J<10^{1/4}z^{26/31}$，以及 $u+v+1\equiv0\bmod z$ 时[两个余式的消元](f7-opposite.md)给出的 $BJ<4.01z^{5/4}$。
 * [同源两份的有效界](effective-repeat.md)给出全部偶指数的显式塔式上界。数值远超可枚举范围，F5、F7b 在 $t=0$ 时的界内整数仍待排除。
+* **两条不同高次行给 $p$ 各一份。** [行长定理](high-orders.md)给出两条行长互素且至少一个为素数。若其中一条为合数，记为 $n$。除 $n=9$ 外，另一条行长 $m$ 小于 $n$，并有依赖 $n$ 的显式上界。例如行长 35 不可能出现。这些逐例结论也适用于 $3\mid N$。
 * [F2 的两条不同高次行](effective-pair.md)给出计算指数上界和有限曲线清单的方法。这里没有运行例外集算法，也没有在每条曲线上得到 $N$ 的上界。E 的其余部分、F2 的逐例排除及 G 的全局合并仍未完成。
 
 ## 三　三整除 N 时的三个方向
@@ -116,6 +117,8 @@
 在 $p\ne3,\ a\to\infty$ 时，令 $S$ 为 $Y$ 中整除 $q+1$ 的底数。对任意固定正步数，从 $S$ 出发且回到 $S$ 的[游走终点](three-no-shortcut.md)都满足 $\log y=o(\log q)$。还可把同一条平方行给 $p$ 和 $S$ 的份额[合并估计](three-edge-cost.md)。若 $\log\max Y$ 至少为 $\log q$ 的固定正比例，则 $\log N/\log q\to\infty$。
 
 [两端根基小的路径](sparse-path.md) · [有环时的主指数](three-large.md) · [相邻行估计](adjacent.md) · [单后继](one-successor.md) · [有界分叉定理](branching.md)
+
+**两份高次输入。** 当 $p^2$ 的两份输入来自两条不同高次行时，[行长互素](high-orders.md)仍成立。若一条行长被三整除，则它只能是三的幂。达到 27 或更大时，另一条行长必须为五。
 
 **B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
 
@@ -143,4 +146,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[41 个 Lean 文件](lean/)共核对 324 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[42 个 Lean 文件](lean/)共核对 332 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

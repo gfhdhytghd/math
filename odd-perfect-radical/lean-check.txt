@@ -116,6 +116,15 @@ HeightBudget.lean
 'OddPerfect.HeightBudget.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.HeightBudget.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.HeightBudget.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+HighOrders.lean
+'OddPerfect.HighOrders.fifthReduction' depends on axioms: [propext, Quot.sound]
+'OddPerfect.HighOrders.smallFifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HighOrders.degreeGap' depends on axioms: [propext, Quot.sound]
+'OddPerfect.HighOrders.commonFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HighOrders.lastRoot' depends on axioms: [propext, Quot.sound]
+'OddPerfect.HighOrders.upperGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HighOrders.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.HighOrders.thirdBound' depends on axioms: [propext, Quot.sound]
 LargeColumns.lean
 'OddPerfect.LargeColumns.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.LargeColumns.outside_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -364,4 +373,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 41 files and audited 324 declarations.
+Verified 42 files and audited 332 declarations.

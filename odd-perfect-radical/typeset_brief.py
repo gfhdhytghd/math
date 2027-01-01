@@ -46,7 +46,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 
 行长五用到\refnote{finite-descent}{单素数分母递降}。行长七用 182 个区域证明\refnote{f7-height}{分母小于 $0.8z^{5/2}$}，并证明\refnote{f7-three-inputs}{给三份的平方行必须从外部收份}。两项逐例结论都无需 abc 或 Vojta。
 
-尚须处理 $t=0$、\refnote{effective-pair}{两条行各给一份}及其他剩余分支。
+\textbf{两条高次行各给 $p^2$ 一份。}两条行长\refnote{high-orders}{互素，且至少一条为素数}。这也适用于 $3\mid N$。尚须排除符合这些条件的分配、同一条行的 $t=0$ 及其他剩余分支。
 \vfill\thinrule
 \refnote{README}{研究目录}\hfill\href{NOTES/coverage.csv}{逐项覆盖表}\hfill\refnote{ten-ledger}{不等式证明}\hfill\href{NOTES/inventory.py}{复核程序}
 
@@ -85,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。41 个 Lean 文件核对 324 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。42 个 Lean 文件核对 332 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
