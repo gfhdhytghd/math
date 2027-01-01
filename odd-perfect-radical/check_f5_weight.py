@@ -1,4 +1,4 @@
-"""Check the two conditional F5 bounds using exact integer arithmetic.
+"""Check the conditional F5 bounds using exact integer arithmetic.
 
 Run in this directory with Python 3.9 or later. No third-party packages.
 """
@@ -34,11 +34,13 @@ def read():
 def coverage(cells):
     """u and l are in units of 1/10000. Each strip is covered to its upper u."""
     require(5**230 > 2**534, "constant 529/5")
-    for lower, upper, left in [(7720, 8550, 0), (8550, 8950, 5600)]:
+    ranges = [(7720, 8550, 0), (8550, 8640, 3200), (8640, 8800, 5380),
+              (8800, 8900, 5490), (8900, 8950, 5560)]
+    for lower, upper, left in ranges:
         bands = defaultdict(list)
         for a, b, c, d, _ in cells:
             require(7720 <= a < b <= 8950 and 0 <= c < d <= b, "bad rectangle")
-            require(a >= 8550 or b <= 8550, "strip straddles cutoff")
+            require(a >= upper or b <= upper, "strip straddles cutoff")
             if lower <= a < upper:
                 bands[a, b].append((c, d))
         cursor = lower

@@ -28,6 +28,14 @@ Eleven.lean
 'OddPerfect.Eleven.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.example_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Eleven.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+F5DoubleEnd.lean
+'OddPerfect.F5DoubleEnd.liftY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5DoubleEnd.norm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F5DoubleEnd.mixedCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5DoubleEnd.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5DoubleEnd.reflected' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F5DoubleEnd.lastInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5DoubleEnd.lastResidue' depends on axioms: [propext, Quot.sound]
 F5Height.lean
 'OddPerfect.F5Height.firstLift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.F5Height.secondLift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -337,4 +345,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 38 files and audited 300 declarations.
+Verified 39 files and audited 307 declarations.
