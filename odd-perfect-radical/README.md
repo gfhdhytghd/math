@@ -4,7 +4,7 @@
 
 设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
 
-* **$3\nmid N$。** [F7a 已逐例排除](f7-pair.md)，无需原题的余因子乘积界。若欧拉行给一份、外部高次行共给两份，[行长五](f5-two-shares.md)和[行长七](f7-two-columns.md)的所有分配均已逐例排除。行长五且欧拉行给一份时，[混合分配](f5-pair.md)与[单行双份](f5-double-end.md)均已排除，只剩单行给三份，且另一条四次行给它补一份。六次和十次的主坐标可放到同一条曲线上。六次 S1a、S1b、S1c、S0b 中 $\lambda=3$ 的分配及十次上段 T00 的双极点情形均已排除。这里允许三在分裂两极的实二次域内分歧。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 1,281 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
+* **$3\nmid N$。** [F7a 已逐例排除](f7-pair.md)，无需原题的余因子乘积界。若欧拉行给一份，[行长五的全部分配](f5-triple.md)均已逐例排除，[行长七](f7-two-columns.md)也已排除外部高次行共给两份的所有分配。六次和十次的主坐标可放到同一条曲线上。六次 S1a、S1b、S1c、S0b 中 $\lambda=3$ 的分配及十次上段 T00 的双极点情形均已排除。这里允许三在分裂两极的实二次域内分歧。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 1,281 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
 * **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。混合 Pell 分支的[逐段检验](pell-range.md)给出 $j>10^8$，十二次标记分配进一步有 $j>10^9$。按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。对经新平方行回到互供对的两步高次来源，无穷子列上[最终只剩四次](three-sixth.md)。
 
 ## 原题和工作假设
@@ -67,7 +67,7 @@
 
 [2,371 个输入项](f5-polynomials.csv) · [复核程序](check_f5.py) · [复核记录](f5-check.txt) · [局部恒等式](lean/F5Height.lean)
 
-**F5 中欧拉行给一份的全部去向。** 以下均为逐个整数的结果。 $j$ 是外部高次行给 $z$ 的份数， $x^2$ 指单份行， $y^2$ 指给两份或三份的行。表中 $D$ 是最初的核心丰度积的最简分母。仅最后一项尚未排除。
+**F5 中欧拉行给一份的全部去向。** 以下均为逐个整数的结果。 $j$ 是外部高次行给 $z$ 的份数， $x^2$ 指单份行， $y^2$ 指给两份或三份的行。表中 $D$ 是最初的核心丰度积的最简分母。以下六项均已逐例排除。行长五仍需处理欧拉行不给份的情形。
 
 | $j$ | 平方行给 $z$ 的拆分 | 结论 |
 | --- | --- | --- |
@@ -76,9 +76,13 @@
 | 1 | $2$ | [所有来源排除](f5-double-end.md)，含两条四次行分别补给两列 |
 | 0 | $1+1+1$ | [所有来源排除](f5-no-external-z.md) |
 | 0 | $2+1$ | [所有来源排除](f5-pair.md)，含两条不同四次行 |
-| 0 | $3$ | [只剩一个分母](f5-no-external-z.md) $D=y$， $y$ 从欧拉行和一条[四次行](f5-next.md)各收一份，四次底数不整除 $f(y)$ |
+| 0 | $3$ | [所有来源排除](f5-triple.md)，含 $y$ 从欧拉行和一条四次行各收一份 |
 
-**余下高次行较大时。** 记 $M$ 为除 $z$ 外的高次行乘积 $\prod T^{a_T-2}$。若 $2M>1.001\cdot 5^{46}z$，[二十一个多项式](f5-weight.md)给出 $AL>z^{171/200}$。另有 $L\ge z^{14/25}$ 时， $AL>z^{179/200}$。这一条件对表中 $j=1$ 的单行双份成立。 $j=0$ 的单行三份、四次来源尚未验证它。
+**余下高次行较大时。** 记 $M$ 为除 $z$ 外的高次行乘积 $\prod T^{a_T-2}$。若 $2M>1.001\cdot 5^{46}z$，[二十一个多项式](f5-weight.md)给出 $AL>z^{171/200}$。另有 $L\ge z^{14/25}$ 时， $AL>z^{179/200}$。这一条件对表中 $j=1$ 的单行双份成立。单行三份的证明无需这一条件。
+
+**单行三份。** 由[实际供给者](f5-last-sources.md)与[下一层来源](f5-next.md)，只需考虑 $f(y)=Jz^3$、 $F_5(R)=cy$ 的四次来源。[一个六的倍数](f5-triple.md)给出 $JL>35z$。再以 9 个整数多项式覆盖 135 个区域，把加入来源后的分母限制为一个素数 $x$。[沿供给者递降](finite-descent.md)给出剩余高次行的乘积平方至少为 $x^{4/3}/100$，与上界冲突。
+
+[11,533 个输入项](f5-triple-polynomials.csv) · [区域表](f5-triple-cells.csv) · [复核](check_f5_triple.py) · [局部恒等式](lean/F5Triple.lean)
 
 **单行双份。** [下一层来源](f5-next.md)把 $U=y/z$ 限制到 $U<z^{0.084}$。[两个整数的证明](f5-double-end.md)先给出 $U^6 L^{3/2}>z/210$，再确定最简分母。最后一个整数模三余一而绝对值小于一，矛盾。[局部恒等式和余数](lean/F5DoubleEnd.lean)
 
@@ -121,7 +125,7 @@
 
 ## 复核方法
 
-在本目录运行 `python3 -B check_f5.py`，可从 2,371 个输入项复算行长五的 6 个区间。运行 `python3 -B check_f7_pair.py`，可从 5,396 个输入项复算扩大后的 23 个区域。原版 F7a 另运行 `python3 -B check_f7a.py`，复算 5,193 个输入项和 14 个区域。另运行 `python3 -B check_f5_mixed.py`，复算混合分配的 443 个输入项和 16 个区域。运行 `python3 -B check_f5_weight.py`，复算加强下界的 52,815 个输入项和 177 个区域。运行 `python3 -B check_f5_pair.py`，复算两条四次行的 1,420 个输入项和 22 个区域。以上六项均只用标准库。
+在本目录运行 `python3 -B check_f5.py`，可从 2,371 个输入项复算行长五的 6 个区间。运行 `python3 -B check_f7_pair.py`，可从 5,396 个输入项复算扩大后的 23 个区域。原版 F7a 另运行 `python3 -B check_f7a.py`，复算 5,193 个输入项和 14 个区域。另运行 `python3 -B check_f5_mixed.py`，复算混合分配的 443 个输入项和 16 个区域。运行 `python3 -B check_f5_weight.py`，复算加强下界的 52,815 个输入项和 177 个区域。运行 `python3 -B check_f5_pair.py`，复算两条四次行的 1,420 个输入项和 22 个区域。运行 `python3 -B check_f5_triple.py`，复算单行三份的 11,533 个输入项和 135 个区域。以上七项均只用标准库。
 
 Pell 的[2,178 段记录](pell-range.csv)用 [C++ 整数程序](pell_range.cpp)与 [Python 重放程序](pell_range.py)复算。完整命令及内存提示见[计算与复核](pell-range.md)。分别用 GCC 和 Clang 编译并独立重算，所得 CSV 逐字节一致。仅运行 `python3 -B pell_range.py --receipt pell-range.csv` 可查区间覆盖和误差界，不重算大整数证书。
 
@@ -135,4 +139,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[39 个 Lean 文件](lean/)共核对 307 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[40 个 Lean 文件](lean/)共核对 315 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

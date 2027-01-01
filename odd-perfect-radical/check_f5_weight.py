@@ -12,9 +12,9 @@ HEADER = ("piece", "A", "L", "C", "z", "W", "V", "P", "E", "coefficient")
 BITS = 512
 
 
-def read():
+def read(prefix="f5-weight"):
     polys = defaultdict(dict)
-    with (HERE / "f5-weight-polynomials.csv").open(encoding="ascii", newline="") as f:
+    with (HERE / f"{prefix}-polynomials.csv").open(encoding="ascii", newline="") as f:
         rows = csv.reader(f)
         require(tuple(next(rows)) == HEADER, "wrong coefficient header")
         for row in rows:
@@ -23,7 +23,7 @@ def read():
             key = tuple(key)
             require(min(key) >= 0 and coeff and key not in polys[label], "bad monomial")
             polys[label][key] = coeff
-    with (HERE / "f5-weight-cells.csv").open(encoding="ascii", newline="") as f:
+    with (HERE / f"{prefix}-cells.csv").open(encoding="ascii", newline="") as f:
         rows = csv.reader(f)
         require(next(rows) == ["u0", "u1", "l0", "l1", "piece"], "wrong cell header")
         cells = [tuple(map(int, row)) for row in rows]

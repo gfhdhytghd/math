@@ -61,6 +61,15 @@ F5Pair.lean
 'OddPerfect.F5Pair.supplierSplit' depends on axioms: [propext, Quot.sound]
 'OddPerfect.F5Pair.oneDenominator' depends on axioms: [propext, Quot.sound]
 'OddPerfect.F5Pair.twoCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+F5Triple.lean
+'OddPerfect.F5Triple.firstLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5Triple.squareLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5Triple.secondLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5Triple.modSix' depends on axioms: [propext]
+'OddPerfect.F5Triple.singleNorm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.F5Triple.mixedRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5Triple.mixedNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.F5Triple.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 F7Residual.lean
 'OddPerfect.F7Residual.liftOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.F7Residual.product' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -345,4 +354,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 39 files and audited 307 declarations.
+Verified 40 files and audited 315 declarations.

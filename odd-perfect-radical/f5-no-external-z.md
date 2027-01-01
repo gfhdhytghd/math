@@ -1,10 +1,10 @@
 # F5　外部高次行不给主列时
 
-在 [F5 题设](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md) 中，取 $t=1,j=0$。 $q+1$ 给 $z$ 一份，另外三份全由平方行给出。本篇将反例归约到下表两种分配，其中每个底数从外部高次行收的份数按表给定。其后[继续限制外部指数和回供](f5-last-sources.md)，最终仅第一行仍有未决情形。
+在 [F5 题设](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md) 中，取 $t=1,j=0$。 $q+1$ 给 $z$ 一份，另外三份全由平方行给出。本篇将反例归约到下表两种分配，其中每个底数从外部高次行收的份数按表给定。其后[继续限制外部指数和回供](f5-last-sources.md)，并分别用[单行三份](f5-triple.md)与[混合分配](f5-pair.md)收尾。
 
 | 给 $z$ 的份数 | 平方行 | 原分母 | 结论 |
 | --- | --- | --- | --- |
-| $3$ | $f(y)=Jz^3$ | $y$ | $y$ 从[四次行](f5-next.md)和欧拉行各收一份，尚未排除 |
+| $3$ | $f(y)=Jz^3$ | $y$ | $y$ 从[四次行](f5-next.md)和欧拉行各收一份，[已排除](f5-triple.md) |
 | $2+1$ | $f(x)=Bz,\ f(y)=Jz^2$ | $xy$ | $x,y$ 各从[不同四次行](f5-mixed.md)和欧拉行各收一份，[已排除](f5-pair.md) |
 | $1+1+1$ | 三条单份行 | 任意 | 全部排除 |
 

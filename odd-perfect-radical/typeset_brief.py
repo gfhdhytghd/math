@@ -42,11 +42,11 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \textbf{范围。}这 1,281 个编号包括 715 个优先项和 566 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
-\textbf{欧拉行给一份。}若外部高次行给两份，\refnote{f5-two-shares}{行长五}和\refnote{f7-two-columns}{行长七}的所有分配均已逐例排除，包括 F7a。这里的份数指给 $z$ 的输入。
+\textbf{欧拉行给 $z$ 一份。}行长五的\refnote{f5-triple}{全部六种分配均已逐例排除}。行长七已排除\refnote{f7-two-columns}{外部高次行给 $z$ 两份的全部分配}，包括 F7a。
 
-行长五的\refnote{f5-height}{共同下界}为 $(A+1)L>z^{31/40}$。由\refnote{f5-pair}{混合分配}与\refnote{f5-double-end}{单行双份}的排除，$t=1$ 时只剩 $f(y)=Jz^3$，且\refnote{f5-next}{另一条四次行给 $y$ 一份}。
+行长五最后一项满足 $f(y)=Jz^3$。由一个六的倍数得 $JL>35z$，再用 135 个区域的整数检验和\refnote{finite-descent}{单素数分母递降}得到矛盾。这里 $f(y)=y^2+y+1$。
 
-同一行给 $p$ 两份有\refnote{effective-repeat}{显式上界}。F5、F7b 和\refnote{effective-pair}{两条行各给一份}仍未全部排除。
+行长五的 $t=0$、F7b 的其余分配和\refnote{effective-pair}{两条行各给一份}仍未全部排除。
 \vfill\thinrule
 \refnote{README}{研究目录}\hfill\href{NOTES/coverage.csv}{逐项覆盖表}\hfill\refnote{ten-ledger}{不等式证明}\hfill\href{NOTES/inventory.py}{复核程序}
 
@@ -85,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。39 个 Lean 文件核对 307 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。40 个 Lean 文件核对 315 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

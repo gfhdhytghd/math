@@ -22,7 +22,7 @@ $$
  \end{aligned}                                                       \tag{2}
 $$
 
-适用范围见[再次追踪实际来源](f5-next.md)。其中列出的三种分配确实满足 (1)。单行给三份且由一条四次行补足时尚无 (1) 的保证。
+适用范围见[再次追踪实际来源](f5-next.md)。其中列出的三种分配确实满足 (1)。[单行给三份且由一条四次行补足](f5-triple.md)的证明另用 135 个区域，不要求 (1)。
 
 [系数表](f5-weight-polynomials.csv) · [覆盖表](f5-weight-cells.csv) · [复算程序](check_f5_weight.py) · [输出](f5-weight-check.txt)
 
