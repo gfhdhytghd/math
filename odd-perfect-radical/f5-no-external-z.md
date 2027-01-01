@@ -1,6 +1,6 @@
 # F5　外部高次行不给主列时
 
-在 [F5 题设](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md) 中，取 $t=1,j=0$。 $q+1$ 给 $z$ 一份，另外三份全由平方行给出。本篇将反例归约到下表两种分配，其中每个底数从外部高次行收的份数按表给定。
+在 [F5 题设](https://github.com/undertaker8-6/Radical-Bound-for-Odd-Perfect-Numbers-e6-e10/blob/91ac0a3293c4b66540c807f4924cb69d70a98d2f/FINITE.md) 中，取 $t=1,j=0$。 $q+1$ 给 $z$ 一份，另外三份全由平方行给出。本篇将反例归约到下表两种分配，其中每个底数从外部高次行收的份数按表给定。对这两种余项还可[继续限制外部指数和回供](f5-last-sources.md)。
 
 | 给 $z$ 的份数 | 平方行 | 原分母 | 结论 |
 | --- | --- | --- | --- |
