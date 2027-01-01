@@ -152,6 +152,17 @@ SixDegrees.lean
 'OddPerfect.SixDegrees.four_types' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixDegrees.only_large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixDegrees.no_triple_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixLocal.lean
+'OddPerfect.SixLocal.conic' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixLocal.short_remainder' depends on axioms: [propext]
+'OddPerfect.SixLocal.cubic' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixLocal.line_term' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixLocal.conic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixLocal.disk_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixLocal.disk_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixLocal.disk_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixLocal.subdisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixLocal.window' depends on axioms: [propext, Classical.choice, Quot.sound]
 SixThreefold.lean
 'OddPerfect.SixThreefold.identity' depends on axioms: [propext, Quot.sound]
 'OddPerfect.SixThreefold.cap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -254,4 +265,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 29 files and audited 226 declarations.
+Verified 30 files and audited 236 declarations.

@@ -24,7 +24,7 @@
 | S1a | [双极点全部排除](six-simple.md)。普通行至多三份，外部行至多两份，不够六份 | 单极点 |
 | S1b | [双极点全部排除](six-window.md)。实际两份外部输入的费用超过 $4/3$ | 单极点 |
 | S1c | 双极点先排除两份外部输入，再用[四条行的角关系](six-relations.md)及[三条行的二进递降](six-last.md)排除一份外部输入 | 单极点 |
-| S0b | [四组插值](six-interpolation.md)适用于两种极点。双极点有[单份限制](six-cross.md)，排除 $g=K_Z=0$，且[三份全部排除](six-threefold.md)。三不分歧时两份只余 $g=K_Z=2$ | 单极点及双极点余下的一份、两份 |
+| S0b | [四组插值](six-interpolation.md)适用于两种极点。双极点有[单份限制](six-cross.md)，排除 $g=K_Z=0$，且[三份全部排除](six-threefold.md)。三不分歧时两份只余 $g=K_Z=2$。单极点中 $g=2$ 且给三份时[必须有 $Q<4R$](six-local-three.md) | 单极点及双极点余下的一份、两份 |
 | S0a | [共同曲线](common-curve.md)同时包括 $W,Z,p,q$ 及至少有一份已知曲线输入的普通行 | 各组曲线上的实际分配 |
 | 十次全部 | [大列定理](large-columns.md)将所有给 $Z$ 的普通行和外部高次行加入共同曲线 | [十一进次数界](eleven-clusters.md)在不分歧且约化良好时加强部分区间。其他局部情形及各分配仍待排除 |
 | T01、T11 | [外部行乘法阶](third-order.md)必须等于指数加一且不被三整除，排除指数无界和 $8,14,20,\ldots$。T01 的三条单份及单条三份中[进一步只剩四次、六次](t01-index.md) | 其余外部指数与分配 |
@@ -33,7 +33,7 @@
 | T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$。[两份均来自 q + 1](t20-source.md)。另有[单极点的例外盘](t20-disks.md)和[双极点的等号](t20-laurent.md) | 见下表 |
 | T11 | [单行两份的双极点](ten-double.md)覆盖全部 420 个相关编号。另有[两条单份时的来源定理](t11-source.md) | 见下表 |
 
-**S0b 的三份。** 写 $W^\lambda\mid F_5(Z)$。把 $p$ 的根依 $Z$ 在这些点取到的五次本原单位根分为四组，每次保留三组再相乘。取 $\lambda=3$ 时，两种极点均有 $\gamma+\omega\le\min(3,6R/5)$，所以 $K_Z\le1$。双极点下还可在特征三先除去两坐标的共同三次幂。三倍重数求导不损失一阶，故 $R\ge3$，与入口冲突。
+**S0b 的三份。** 写 $W^\lambda\mid F_5(Z)$。把 $p$ 的根依 $Z$ 在这些点取到的五次本原单位根分为四组，每次保留三组再相乘。取 $\lambda=3$ 时，两种极点均有 $\gamma+\omega\le\min(3,6R/5)$，所以 $K_Z\le1$。双极点下还可在特征三先除去两坐标的共同三次幂。三倍重数求导不损失一阶，故 $R\ge3$，与入口冲突。单极点且 $g=2$ 时，[三进分盘](six-local-three.md)给出 $47/20<R<3$ 及 $r<R-2$。若另有外部行给 $Z$ 供份，则该行只能是四次，且 $R>29/10$。
 
 **六次交叉供给的单极点。** 对 S1a、S1b、S1c，[次数与根基界](six-degrees.md)将所有给 $Z,W$ 供份的普通平方行放到共同曲线上。若外部高次行 $T^a$ 给其中一列 $Y$ 供份，它也在同一条曲线上，[指数有界](six-orders.md)且 $\operatorname{ord}_Y T=a+1$， $3\nmid a+1$。因此 $8,14,20,\ldots$ 均排除。余下乘法阶和分配仍需处理。
 
@@ -98,4 +98,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[29 个 Lean 文件](lean/)共核对 226 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[30 个 Lean 文件](lean/)共核对 236 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
