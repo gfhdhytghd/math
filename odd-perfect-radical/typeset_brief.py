@@ -81,12 +81,13 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 
 若 $p\ne3$ 且 $a\to\infty$，取 $S=\{y\in Y:y\mid q+1\}$。在 $Y$ 内从 $S$ 出发，走固定正步数后回到 $S$，则\refnote{three-no-shortcut}{终点的对数}为 $o(\log q)$。主指数的统一上界尚待证明。
 
-\sect{C\quad 十二次 Pell 分配}
-在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，\refnote{pell-quotient}{模 $C^2$ 消元}给出 $t>0.82 y^{17/39}$ 和 $C<0.004y^{29/9}$。
-外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。若 $s$ 或 $w$ 直接给 $\ell$ 供份，且 $\ell$ 给 $T$ 供份，则\refnote{pell-return}{$\ell<0.0031T/y^{115/72}$}。仍有未决分配。
+\sect{C\quad 混合 Pell 分支}
+令 $(2+\sqrt3)^j=2w+(2T+1)\sqrt3/3$。\refnote{pell-range}{2,178 个区间的整数检验}给出 $j>10^8$。在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{十二次标记分配}下，进一步有 $j>10^9$、$p>10^{543\,340\,000}$，且\refnote{pell-classes}{$tJ$ 不是平方}。这些结论无需 abc 或 Vojta。
+
+另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。26 个 Lean 文件核对 199 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。27 个 Lean 文件核对 207 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

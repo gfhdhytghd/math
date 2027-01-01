@@ -5,7 +5,7 @@
 设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
 
 * **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。六次 S1a、S1b、S1c 和十次上段 T00 的双极点情形均已排除。这里允许三在分裂两极的实二次域内分歧。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 1,281 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
-* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。进一步，按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。
+* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。混合 Pell 分支的[逐段检验](pell-range.md)给出 $j>10^8$，十二次标记分配进一步有 $j>10^9$。按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。
 
 ## 原题和工作假设
 
@@ -74,11 +74,15 @@
 
 [二进圆上的传递](three-annulus.md)排除了全路径都代数依赖于互供对时的高次来源。再处理独立坐标，得到[两步路径定理](three-two-steps.md)。若高次行 $H^e$ 给一条新的平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，则在这样的无穷反例子列上最终只有 $e=4,6$。若 $e=6$，还有 $5/4\le\lim\log_p y\le3/2$，这里先取极限存在的子列。对于固定的 $C$，满足 $y\le Cp$ 的此类互供反例只有有限多个。
 
-**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[二阶整除式](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。若给最大底数 $T$ 补一份的平方底数 $\ell$ 直接从 $s$ 或 $w$ 收份，两条[最短路径](pell-return.md)都要求 $\ell<0.0031T/y^{115/72}$，其中从 $w$ 收份时还有 $\ell>0.62T^{4/7}$。全部分配仍未排除。
+**C · 混合 Pell 分支。** 令 $(2+\sqrt3)^j=2w+(2T+1)\sqrt3/3$。[区间证书](pell-range.md)用三行整数的行列式一次排除整段指标。全部混合 Pell 候选都须满足 $j>10^8$ 和 $p>10^{44\,279\,000}$。若还满足十二次标记分配的全部条件，则 $j>10^9$ 和 $p>10^{543\,340\,000}$。这份检查从小指标重新算起。对任意两个不同的标记指标 $j_1<j_2$，还有 $7j_2>8j_1$，包括计算范围以外的指标。另用有效截断 Vojta 定理 A，可以给出整个混合 Pell 分支[统一上界的算法](pell-effective.md)。尚未算出可枚举的数值上界。
+
+**十二次标记分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。[三个独立的平方类](pell-classes.md)进一步排除 $tJ$ 为平方的情形。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[二阶整除式](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。若给最大底数 $T$ 补一份的平方底数 $\ell$ 直接从 $s$ 或 $w$ 收份，两条[最短路径](pell-return.md)都要求 $\ell<0.0031T/y^{115/72}$，其中从 $w$ 收份时还有 $\ell>0.62T^{4/7}$。全部分配仍未排除。
 
 ## 复核方法
 
-在本目录用 Python 3.9 或更高版本运行。程序只用标准库和本仓库已有的[精确线性组合核对器](../odd-perfect-e6-e10/research/linear.py)。第一条命令下载两张指定版本原表，先核对 SHA-256，再按原始不等式检查每条证书，最后比对整份覆盖表。可选 `--cases /path/to/cases` 读取本地原表。第二组命令从头搜索并逐字节复核。
+Pell 的[2,178 段记录](pell-range.csv)用 [C++ 整数程序](pell_range.cpp)与 [Python 重放程序](pell_range.py)复算。完整命令及内存提示见[计算与复核](pell-range.md)。仅运行 `python3 -B pell_range.py --receipt pell-range.csv` 可查区间覆盖和误差界，不重算大整数证书。
+
+在本目录用 Python 3.9 或更高版本运行。十次清单检查只用标准库和本仓库已有的[精确线性组合核对器](../odd-perfect-e6-e10/research/linear.py)。第一条命令下载两张指定版本原表，先核对 SHA-256，再按原始不等式检查每条证书，最后比对整份覆盖表。可选 `--cases /path/to/cases` 读取本地原表。第二组命令从头搜索并逐字节复核。
 
 ~~~sh
 python3 -B inventory.py
@@ -88,4 +92,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[26 个 Lean 文件](lean/)共核对 199 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[27 个 Lean 文件](lean/)共核对 207 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
