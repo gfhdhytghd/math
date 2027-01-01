@@ -80,11 +80,11 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 令 $d_y$ 为 $Y$ 中整除 $f(y)$ 的不同底数个数。若 $\sum_{y\in Y}\max(0,d_y-1)$ 有固定上界，则\refnote{branching}{主指数 $a$ 有相应上界}，允许有向环。这一论证使用第 1 页的预印本输入。分叉数无界时还需新估计。
 
 \sect{C\quad 十二次 Pell 分配}
-在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，$2w-1$ 与 $(2w+1)/3$ 都是平方，$C$ 不能是平方。
-若 $y^4\mid f(s)$，则固定 $y,v,A,t,J$ 后，\refnote{pell-direct}{同余条件}使 $C$ 至多剩一个候选。仍需排除该候选及其余分配。
+在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，\refnote{pell-quotient}{模 $C^2$ 消元}给出 $t>0.82 y^{17/39}$ 和 $C<0.004y^{29/9}$。
+外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。另有\refnote{pell-direct}{直接供给的同余限制}。全部分配仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。15 个 Lean 文件核对 98 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。16 个 Lean 文件核对 102 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

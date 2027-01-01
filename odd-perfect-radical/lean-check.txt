@@ -76,6 +76,11 @@ PellDirect.lean
 'OddPerfect.PellDirect.inverse_test' depends on axioms: [propext, Quot.sound]
 'OddPerfect.PellDirect.w_elimination' depends on axioms: [propext, Quot.sound]
 'OddPerfect.PellDirect.resultant' depends on axioms: [propext, Quot.sound]
+PellQuotient.lean
+'OddPerfect.PellQuotient.first_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellQuotient.expand_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellQuotient.small_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellQuotient.cancel_main' depends on axioms: [propext, Classical.choice, Quot.sound]
 Shift.lean
 'OddPerfect.Shift.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Shift.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -112,4 +117,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 15 files and audited 98 declarations.
+Verified 16 files and audited 102 declarations.

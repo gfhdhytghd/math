@@ -58,7 +58,7 @@
 
 **B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
 
-**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。尚未排除此分配。
+**C · 十二次 Pell 分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[模 $C^2$ 的消元](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。全部分配仍未排除。
 
 ## 复核方法
 
@@ -72,4 +72,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[15 个 Lean 文件](lean/)共核对 98 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[16 个 Lean 文件](lean/)共核对 102 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
