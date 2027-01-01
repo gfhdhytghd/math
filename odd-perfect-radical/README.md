@@ -33,7 +33,9 @@
 | T20 | [二进次数界](ten-cap.md)给全表 $2Q\le8R+P$，因而 $r\le R-3/2$。[两份均来自 q + 1](t20-source.md)。另有[单极点的例外盘](t20-disks.md)和[双极点的等号](t20-laurent.md) | 见下表 |
 | T11 | [单行两份的双极点](ten-double.md)覆盖全部 420 个相关编号。另有[两条单份时的来源定理](t11-source.md) | 见下表 |
 
-**六次交叉供给。** 从[主列二进范数](main-units.md)出发，得到 $2P\le\max(4R+1,8-R)$。两份外部输入与此界冲突。仅一份时，给两列付款的普通平方行有三条或四条。四条时，把两个角组合约成最简整数比，按范数大小和二进约化的最低阶排除。三条时，把给主列的外部行一同纳入开平方步骤，得到[最后的矛盾](six-last.md)。三不分歧时还可另用[三进重数](six-cubic.md)、[四条行的辐角](six-four.md)和[两份递降](six-second.md)交叉核对。
+**六次交叉供给的单极点。** 对 S1a、S1b、S1c，[次数与根基界](six-degrees.md)将所有给 $Z,W$ 供份的普通平方行放到共同曲线上。若外部高次行 $T^a$ 给其中一列 $Y$ 供份，它也在同一条曲线上，[指数有界](six-orders.md)且 $\operatorname{ord}_Y T=a+1$， $3\nmid a+1$。因此 $8,14,20,\ldots$ 均排除。余下乘法阶和分配仍需处理。
+
+**六次交叉供给的双极点。** 从[主列二进范数](main-units.md)出发，得到 $2P\le\max(4R+1,8-R)$。两份外部输入与此界冲突。仅一份时，给两列付款的普通平方行有三条或四条。四条时，把两个角组合约成最简整数比，按范数大小和二进约化的最低阶排除。三条时，把给主列的外部行一同纳入开平方步骤，得到[最后的矛盾](six-last.md)。三不分歧时还可另用[三进重数](six-cubic.md)、[四条行的辐角](six-four.md)和[两份递降](six-second.md)交叉核对。
 
 **二进约化。** 两种极点下，[常数情形的分盘](constant-disks.md)给出 $g\ge2$ 时必有 $\omega>0$。在所有六次和十次双极点分配中，[按每个点的全部原像计数](binary-exits.md)证明，欧拉行与范数大于一的行合起来，必须给无穷多条单位范数的行供份。将这些行的总大小与二进赋值合用，[主列范数稿](main-units.md)证明 $p,q,W,Z,A$ 均为单位范数。对 T20，当 $Q>5R$ 时，可进一步排除[多出第三份的约化](third-copy.md)，并用[两个商的导数恒等式](binary-variable.md)与[双收导数界](qq-derivative.md)限制 $P$。若有一份来自 $J$，[单极点分盘](j-disks.md)也给出相应的限制。
 
@@ -86,4 +88,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[25 个 Lean 文件](lean/)共核对 190 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[26 个 Lean 文件](lean/)共核对 199 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

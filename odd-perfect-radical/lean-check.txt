@@ -132,6 +132,16 @@ SimpleShares.lean
 'OddPerfect.SimpleShares.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SimpleShares.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SimpleShares.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixDegrees.lean
+'OddPerfect.SixDegrees.possible_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.first_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.both_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.after_removing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.mixed_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.four_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.only_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixDegrees.no_triple_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 SixUnramified.lean
 'OddPerfect.SixUnramified.unequal_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SixUnramified.opposite_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -214,4 +224,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 25 files and audited 190 declarations.
+Verified 26 files and audited 199 declarations.
