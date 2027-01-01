@@ -42,9 +42,9 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 \textbf{范围。}这 1,281 个编号包括 715 个优先项和 566 个待证项。编号记录必要条件，不能按不同整数计数。无穷子列的排除仍允许有限例外。
 
 \sect{逐个整数的限制}
-\textbf{\refnote{f7-pair}{F7a 已逐例排除。}}去掉原题的余因子乘积界后，两种符号下依然得到非零整数的绝对值小于一的矛盾。\href{NOTES/check_f7_pair.py}{复核程序}检查了 23 个区域。
+\textbf{\refnote{f7-pair}{F7a 已逐例排除。}}无需原题的余因子乘积界。\href{NOTES/check_f7_pair.py}{复核程序}检查了 23 个区域。
 
-\textbf{F7b。}若欧拉行给 $z$ 一份、外部高次行共给两份，剩余分配的外部来源只能是\refnote{f7-external}{两条不同的四次行}，满足 $F_5(R)=bz^2,\ F_5(S)=cu$。这里 $u^2$ 给 $z$ 一份。
+\textbf{\refnote{f7-two-columns}{F7b 中 $t=1,\ j=2$ 已逐例排除。}}欧拉行给 $z$ 一份、外部高次行共给两份时，把\refnote{f7-external}{两条四次行}及其平方来源计入丰度积，各种分母均给出整数矛盾。
 
 同一高次行给 $p$ 两份时有\refnote{effective-repeat}{显式上界}。F5、F7b 和\refnote{effective-pair}{两条行各给一份}仍有未决情况。全称命题仍未解决。
 \vfill\thinrule
@@ -85,7 +85,7 @@ T11 & 6,707 & 356 & 3,102 & 355 & 6,352\\
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。34 个 Lean 文件核对 269 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。35 个 Lean 文件核对 278 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
