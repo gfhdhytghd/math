@@ -5,7 +5,7 @@
 设 $N$ 为奇完全数， $\sigma(N)=2N$。目标是证明其不同素因子的乘积 $\operatorname{rad}(N)$ 严格小于 $\sqrt N$。**全称命题仍未解决。** 本稿把能排除单个整数的论证、排除无穷反例子列的论证、有效上界和仍待处理的候选分开列出。
 
 * **$3\nmid N$。** 六次和十次的主坐标可放到同一条曲线上。六次 S1a、S1b、S1c、S0b 中 $\lambda=3$ 的分配及十次上段 T00 的双极点情形均已排除。这里允许三在分裂两极的实二次域内分歧。T20 全表和 T11 的两条单份分配都要求 $Z\nmid A$。T01 的三条单份和单条三份中，给 $Z$ 供份的外部行只能为四次或六次。上游两张表共 8,707 个编号，现有 1,281 个编号在两种极点下均排除。这里的编号指无穷子列的必要条件，同一分配可能出现在不同编号下。
-* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。混合 Pell 分支的[逐段检验](pell-range.md)给出 $j>10^8$，十二次标记分配进一步有 $j>10^9$。按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。
+* **$3\mid N$。** 若 $p^2$ 从两条平方行各收一份，且与其中一条互供，则至少需要五个模三余一的平方底数，因此 $v_3(N)\ge6$。这项整数结论不依赖 abc 和 Vojta。混合 Pell 分支的[逐段检验](pell-range.md)给出 $j>10^8$，十二次标记分配进一步有 $j>10^9$。按题设采用截断 Vojta 定理 A 时，每个固定的 $v_3(N)$ 上界只容许有限多个互供反例。对经新平方行回到互供对的两步高次来源，无穷子列上[最终只剩四次](three-sixth.md)。
 
 ## 原题和工作假设
 
@@ -24,7 +24,7 @@
 | S1a | [双极点全部排除](six-simple.md)。普通行至多三份，外部行至多两份，不够六份 | 单极点 |
 | S1b | [双极点全部排除](six-window.md)。实际两份外部输入的费用超过 $4/3$ | 单极点 |
 | S1c | 双极点先排除两份外部输入，再用[四条行的角关系](six-relations.md)及[三条行的二进递降](six-last.md)排除一份外部输入 | 单极点 |
-| S0b | [四组插值](six-interpolation.md)适用于两种极点。双极点有[单份限制](six-cross.md)，排除 $g=K_Z=0$，且[三份全部排除](six-threefold.md)。三不分歧时两份只余 $g=K_Z=2$。单极点中 $g=2$ 且给三份时[必须有 $Q<4R$](six-local-three.md) | 单极点及双极点余下的一份、两份 |
+| S0b | [四组插值](six-interpolation.md)适用于两种极点。双极点有[单份限制](six-cross.md)，排除 $g=K_Z=0$，且[三份全部排除](six-threefold.md)。三不分歧时两份只余 $g=K_Z=2$。[单极点的三进界](six-local-three.md)给出 $g=2$ 且给三份时 $Q<4R$ | 单极点及双极点余下的一份、两份 |
 | S0a | [共同曲线](common-curve.md)同时包括 $W,Z,p,q$ 及至少有一份已知曲线输入的普通行 | 各组曲线上的实际分配 |
 | 十次全部 | [大列定理](large-columns.md)将所有给 $Z$ 的普通行和外部高次行加入共同曲线 | [十一进次数界](eleven-clusters.md)在不分歧且约化良好时加强部分区间。其他局部情形及各分配仍待排除 |
 | T01、T11 | [外部行乘法阶](third-order.md)必须等于指数加一且不被三整除，排除指数无界和 $8,14,20,\ldots$。T01 的三条单份及单条三份中[进一步只剩四次、六次](t01-index.md) | 其余外部指数与分配 |
@@ -78,7 +78,7 @@
 
 **B · 两份平方输入。** [互供子族](three-mutual.md)证明若 $s,t$ 是不同平方底数， $p\mid f(s), f(t)$ 且 $s\mid f(p)$，则 $t\in Y$、 $s,t$ 互不给份、 $|Y|\ge5$。[从最大平方底数回溯](three-maximum.md)可知，高次行向不小于 $p/5$ 的目标总共只给一份，且 $s$ 的另一份必来自 $Y$。在截断 Vojta 定理 A 下，若互供反例有无穷多个，则[最短返回长度](three-return.md)、 $\log N/\log p$、 $|Y|$ 与 $v_3(N)$ 都趋于无穷。保留有限例外，指数无界的互供、不互供以及单行双份分配仍需处理。
 
-[二进圆上的传递](three-annulus.md)排除了全路径都代数依赖于互供对时的高次来源。再处理独立坐标，得到[两步路径定理](three-two-steps.md)。若高次行 $H^e$ 给一条新的平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，则在这样的无穷反例子列上最终只有 $e=4,6$。若 $e=6$，还有 $5/4\le\lim\log_p y\le3/2$，这里先取极限存在的子列。对于固定的 $C$，满足 $y\le Cp$ 的此类互供反例只有有限多个。
+[二进圆上的传递](three-annulus.md)排除了全路径都代数依赖于互供对时的高次来源。再处理独立坐标，得到[两步路径定理](three-two-steps.md)。若高次行 $H^e$ 给一条新的平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，则[微分形式与两个极点](three-sixth.md)进一步排除六次。在这样的无穷反例子列上最终只有 $e=4$，且 $1/3<\lim\log_p H\le1/2$，这里先取极限存在的子列。对于固定的 $C$，满足 $y\le Cp$ 的此类互供反例只有有限多个。
 
 **C · 混合 Pell 分支。** 令 $(2+\sqrt3)^j=2w+(2T+1)\sqrt3/3$。[区间证书](pell-range.md)用三行整数的行列式一次排除整段指标。全部混合 Pell 候选都须满足 $j>10^8$ 和 $p>10^{44\,279\,000}$。若还满足十二次标记分配的全部条件，则 $j>10^9$ 和 $p>10^{543\,340\,000}$。这份检查从小指标重新算起。对任意两个不同的标记指标 $j_1<j_2$，还有 $7j_2>8j_1$，包括计算范围以外的指标。另用有效截断 Vojta 定理 A，可以给出整个混合 Pell 分支[统一上界的算法](pell-effective.md)。尚未算出可枚举的数值上界。
 
@@ -98,4 +98,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[30 个 Lean 文件](lean/)共核对 236 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[31 个 Lean 文件](lean/)共核对 247 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

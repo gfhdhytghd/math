@@ -242,6 +242,18 @@ ThreeEdges.lean
 'OddPerfect.ThreeEdges.six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThreeEdges.four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThreeEdges.max_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeSixth.lean
+'OddPerfect.ThreeSixth.positive_sign' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.negative_sign' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.derivative_factor' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.no_denominator' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.two_expressions' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.nonzero_norm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.opposite_terms' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreeSixth.positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeSixth.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeSixth.order_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreeSixth.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 TorusLift.lean
 'OddPerfect.TorusLift.difference' depends on axioms: [propext, Quot.sound]
 'OddPerfect.TorusLift.double_step' depends on axioms: [propext, Quot.sound]
@@ -265,4 +277,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 30 files and audited 236 declarations.
+Verified 31 files and audited 247 declarations.
