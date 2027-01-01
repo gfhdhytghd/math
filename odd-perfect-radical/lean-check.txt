@@ -95,6 +95,13 @@ PellQuotient.lean
 'OddPerfect.PellQuotient.expand_M' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.PellQuotient.small_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.PellQuotient.cancel_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PellReturn.lean
+'OddPerfect.PellReturn.s_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellReturn.w_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.PellReturn.reduce_w' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellReturn.quadratic_norm' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellReturn.linear_at_ell' depends on axioms: [propext, Quot.sound]
+'OddPerfect.PellReturn.norm_at_ell' depends on axioms: [propext, Quot.sound]
 Shift.lean
 'OddPerfect.Shift.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.Shift.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -113,6 +120,20 @@ SimpleShares.lean
 'OddPerfect.SimpleShares.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SimpleShares.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.SimpleShares.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixUnramified.lean
+'OddPerfect.SixUnramified.unequal_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.opposite_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.unramified_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.cross_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.angle_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.two_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.second_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.second_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.SixUnramified.bad_Z' depends on axioms: [propext, Quot.sound]
+'OddPerfect.SixUnramified.second_mod' depends on axioms: [propext]
+'OddPerfect.SixUnramified.second_factor' depends on axioms: [propext]
 TenCap.lean
 'OddPerfect.TenCap.large_p' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TenCap.large_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -168,4 +189,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 21 files and audited 148 declarations.
+Verified 23 files and audited 167 declarations.

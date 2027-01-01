@@ -25,7 +25,7 @@ $q\mid\sigma(p^a)$，其中 $a=v_p(N)$。称 $X$ 给 $Y$ 的份数为 $v_Y(\sigm
 记 $J=(1+Z+Z^2+Z^3+Z^4)/p$。
 按题设接受整数 abc 和截断 Vojta 的预印本结论。
 
-\textbf{六次。}\refnote{six-simple}{S1a 双极点全部排除}。普通平方行最多给 $W$ 三份，外部高次行最多给两份，合计不足六份。S1b、S1c 的双极点分别只剩一种和两种份数分配。单极点仍需处理。
+\textbf{六次。}\refnote{six-simple}{S1a 双极点全部排除}。若三在分裂两极的实二次域内不分歧，\refnote{six-four}{S1b} 和\refnote{six-second}{S1c} 的双极点情形也全部排除。三分歧时的这两组和单极点情形仍需处理。
 
 \textbf{十次上段。}T00 的\refnote{ten-double}{双极点情形}全部排除。
 单极点还剩 $3+1,2+2,2+1+1$。在 \refnote{t20-source}{T20 全部编号}及 \refnote{t11-source}{T11 的两条单份}中，均有 $Z\nmid A$，因此 $G=A(q+1)$ 给 $Z$ 的份额都来自 $q+1$。
@@ -83,10 +83,10 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 
 \sect{C\quad 十二次 Pell 分配}
 在\href{SECOND/blob/5ab07c39652d8378c3469bd34e1c276634ed10bb/RadicalHalf_3div_pell_e12_z7_marked.md}{上游记号}下，\refnote{pell-quotient}{模 $C^2$ 消元}给出 $t>0.82 y^{17/39}$ 和 $C<0.004y^{29/9}$。
-外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。另有\refnote{pell-direct}{直接供给的同余限制}。全部分配仍未排除。
+外部四行若各给一份，至少一枚底数的两份输入都来自 $C$ 以外。若 $s$ 或 $w$ 直接给 $\ell$ 供份，且 $\ell$ 给 $T$ 供份，则\refnote{pell-return}{$\ell<0.0031T/y^{115/72}$}。仍有未决分配。
 
 \thinrule
-{\color{ash}\small 本稿供复核。21 个 Lean 文件核对 148 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。23 个 Lean 文件核对 167 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}
