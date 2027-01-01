@@ -85,7 +85,7 @@ $$
 
 因此 $p$ 是平方。因 $p\mid F_7(W)$ 且 $F_7$ 在特征二下可分， $p$ 的 $2m$ 重根处 $\partial W$ 至少消失 $2m-1\ge m$ 阶。于是 $\sqrt p\mid\partial W$，但 $P/2>1$，故 $\partial W=0$。
 
-对于任何 $D\in\mathcal D_H$， $Y_D$ 现已是平方。由 (4) 求导， $Y_D\mid F'_{a_D+1}(D)\partial D$。因 $a_D+1$ 为奇数， $F_{a_D+1}$ 可分，故 $Y_D\mid\partial D$。但 $[D]\le r<\min(1,R)$，所以 $\partial D=0$。这一步把实际给主列供份的各条外部行一起带入递降。
+对于任何 $D\in\mathcal D_H$， $Y_D$ 现已是平方。由 (4) 求导， $`Y_D\mid F'_{a_D+1}(D)\partial D`$。因 $a_D+1$ 为奇数， $`F_{a_D+1}`$ 可分，故 $Y_D\mid\partial D$。但 $[D]\le r<\min(1,R)$，所以 $\partial D=0$。这一步把实际给主列供份的各条外部行一起带入递降。
 
 最后 $M$ 为平方。由 $M\mid f(H)$ 求导得 $M\mid\partial H$，用 (3) 即有 $\partial H=0$。这里即使某一 $D$ 在 $M$ 中反复出现，仍保留全部 $b_D$ 份。
 
