@@ -73,7 +73,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 
 \textbf{有限性。}在截断 Vojta 定理 A 下，若互供反例有无穷多个，则\refnote{three-return}{最短返回长度}和 $\log N/\log p$、$|Y|$、$\nu$ 都趋于无穷。每个固定的 $\nu$ 上界只容许有限多个互供反例，仍须排除这些例外。
 
-\textbf{两步来源。}若高次行 $H^e$ 给另一条平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，在无穷反例子列上\refnote{three-sixth}{最终只剩 $e=4$}，且 $\log_p H$ 的极限点都在 $(1/3,1/2]$。
+\textbf{两步来源。}若 $H^e$ 经另一平方行 $y^2$ 给 $p$ 或 $s$ 供份，则\refnote{three-peak}{$y=\max Y$}。沿无穷反例子列\refnote{three-sixth}{最终只剩 $e=4$}，此时 $H$ 至少从 $Y$ 收到\refnote{three-separated}{两份输入}。
 
 \sect{A\quad 主指数与分叉}
 采用第 1 页的预印本输入。若 $a$ 无界，在 $Y$ 内每行保留最大的一个输出，全图再保留固定 $k$ 个输出后，\refnote{branch-weight}{剩余输出的乘积}仍至少为 $p^{c_k a}$，其中 $c_k>0$。允许有向环。
@@ -86,7 +86,7 @@ F7a 取 $f(u)=Bz$ 和 $f(v)=Jz^2$，其中 $f(t)=t^2+t+1$。若 $u+v+1\equiv0\bm
 另用有效截断 Vojta 定理 A，可给出\refnote{pell-effective}{统一上界的算法}。尚未算出可枚举的上界，大指标仍未排除。
 
 \thinrule
-{\color{ash}\small 本稿供复核。31 个 Lean 文件核对 247 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
+{\color{ash}\small 本稿供复核。32 个 Lean 文件核对 252 条局部引理，计算证书核对指定的不等式组合。几何论证和全称命题尚无完整的形式化证明。\par}
 \vfill
 \href{SECOND}{原题与研究资料}\hfill\href{NOTES/lean-check.txt}{Lean 核验记录}\hfill\refnote{README}{证明全文与未决问题}
 \end{document}

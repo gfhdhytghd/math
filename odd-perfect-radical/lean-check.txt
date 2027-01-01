@@ -242,6 +242,12 @@ ThreeEdges.lean
 'OddPerfect.ThreeEdges.six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThreeEdges.four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.ThreeEdges.max_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePeak.lean
+'OddPerfect.ThreePeak.split' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreePeak.difference' depends on axioms: [propext, Quot.sound]
+'OddPerfect.ThreePeak.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreePeak.small_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.ThreePeak.both_places' depends on axioms: [propext, Quot.sound]
 ThreeSixth.lean
 'OddPerfect.ThreeSixth.positive_sign' depends on axioms: [propext, Quot.sound]
 'OddPerfect.ThreeSixth.negative_sign' depends on axioms: [propext, Quot.sound]
@@ -277,4 +283,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 31 files and audited 247 declarations.
+Verified 32 files and audited 252 declarations.

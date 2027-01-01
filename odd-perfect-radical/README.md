@@ -80,6 +80,8 @@
 
 [二进圆上的传递](three-annulus.md)排除了全路径都代数依赖于互供对时的高次来源。再处理独立坐标，得到[两步路径定理](three-two-steps.md)。若高次行 $H^e$ 给一条新的平方行 $y^2$ 供份，且 $y$ 给 $p$ 或 $s$ 供份，则[微分形式与两个极点](three-sixth.md)进一步排除六次。在这样的无穷反例子列上最终只有 $e=4$，且 $1/3<\lim\log_p H\le1/2$，这里先取极限存在的子列。对于固定的 $C$，满足 $y\le Cp$ 的此类互供反例只有有限多个。
 
+在同一条两步路径上， $y$ 必为 $Y$ 中的[最大底数](three-peak.md)，这一步对逐个整数成立。沿无穷反例子列， $y$ 最终不能直接给 $H$ 回供。欧拉行或与原互供对不交的另一对互供平方行都不能[在有界步数内走到原互供对](three-separated.md)。因此 $y$ 的另一份输入来自 $Y$，并且 $H$ 的四份输入中至少三份来自平方行，其中至少两份来自 $Y$。部分运算见 [Lean 文件](lean/ThreePeak.lean)。
+
 **C · 混合 Pell 分支。** 令 $(2+\sqrt3)^j=2w+(2T+1)\sqrt3/3$。[区间证书](pell-range.md)用三行整数的行列式一次排除整段指标。全部混合 Pell 候选都须满足 $j>10^8$ 和 $p>10^{44\,279\,000}$。若还满足十二次标记分配的全部条件，则 $j>10^9$ 和 $p>10^{543\,340\,000}$。这份检查从小指标重新算起。对任意两个不同的标记指标 $j_1<j_2$，还有 $7j_2>8j_1$，包括计算范围以外的指标。另用有效截断 Vojta 定理 A，可以给出整个混合 Pell 分支[统一上界的算法](pell-effective.md)。尚未算出可枚举的数值上界。
 
 **十二次标记分配。** [两个平方和直接供给](pell-direct.md)排除平方数 $C$，并给出 $s,w$ 直接给份时的同余条件。[三个独立的平方类](pell-classes.md)进一步排除 $tJ$ 为平方的情形。当 $s$ 给足四份，固定 $y,v,A,t,J$ 后 $C$ 至多有一个候选。[二阶整除式](pell-quotient.md)进一步给出 $t>0.82 y^{17/39}$ 和 $C<0.004 y^{29/9}$。因此外部四份由四条不同的平方行各给一份时，至少一枚底数的两份输入均来自 $C$ 以外。若给最大底数 $T$ 补一份的平方底数 $\ell$ 直接从 $s$ 或 $w$ 收份，两条[最短路径](pell-return.md)都要求 $\ell<0.0031T/y^{115/72}$，其中从 $w$ 收份时还有 $\ell>0.62T^{4/7}$。全部分配仍未排除。
@@ -98,4 +100,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[31 个 Lean 文件](lean/)共核对 247 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[32 个 Lean 文件](lean/)共核对 252 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
