@@ -29,7 +29,7 @@ $$
 
 ## 2. 同一个剩余类内的根必须整组保留
 
-用横线表示约化。对 $\bar p$ 的一个根 $\alpha$，有 $\bar W(\alpha)=1$。令 $s=\operatorname{ord}_\alpha(\bar W-1)$。则
+用横线表示约化。对 $\bar p$ 的一个根 $\alpha$，有 $\bar W(\alpha)=1$。令 $`s=\operatorname{ord}_\alpha(\bar W-1)`$。则
 
 $$
                       \operatorname{ord}_\alpha\bar p=10s .     \tag{3}
@@ -70,7 +70,7 @@ $$
         U=\frac{\bar Z(\bar Z^5-1)}{5(\bar W-1)^{11}} .
 $$
 
-由 (4)， $U$ 是 $11d$ 次幂。我们证明 $F$ 也是。若否，写 $F=H^a$， $a\le d$ 为十一幂， $H'\ne0$。在每个 $\bar p$ 的根处令 $r=\operatorname{ord}_\alpha C$。式 (6) 及 (3) 给
+由 (4)， $U$ 是 $11d$ 次幂。我们证明 $F$ 也是。若否，写 $F=H^a$， $a\le d$ 为十一幂， $H'\ne0$。在每个 $\bar p$ 的根处令 $`r=\operatorname{ord}_\alpha C`$。式 (6) 及 (3) 给
 
 $$
              \operatorname{ord}_\alpha(U^{1/a}-H)\ge(9s-r)/a .
@@ -84,7 +84,7 @@ $$
 
 必须同时计算原分子、分母的共同因子，才能用尽次数上界。
 
-在特征十一中，若 $a=1$，直接用 $C^2F'$，在每一点至少消失 $9s+r-1$ 阶。若 $a>1$，将 $C$ 和 $\bar W D$ 写成 $C=L B_2^a,\ \bar W D=L B_1^a$，其中 $L$ 为共同因子， $B_1,B_2$ 互素。这时原来的分子次数与分母次数之和预算可以扣掉 $2[L]/a$。在双极点下 $[L]$ 只计非零根，单项式可并入 $L$。上式中 $-r+2a\operatorname{ord}_\alpha B_2\ge-\operatorname{ord}_\alpha L$，对所有点求和至多损失 $[L]$。于是
+在特征十一中，若 $a=1$，直接用 $C^2F'$，在每一点至少消失 $9s+r-1$ 阶。若 $a>1$，将 $C$ 和 $\bar W D$ 写成 $C=L B_2^a,\ \bar W D=L B_1^a$，其中 $L$ 为共同因子， $B_1,B_2$ 互素。这时原来的分子次数与分母次数之和预算可以扣掉 $2[L]/a$。在双极点下 $[L]$ 只计非零根，单项式可并入 $L$。上式中 $`-r+2a\operatorname{ord}_\alpha B_2\ge-\operatorname{ord}_\alpha L`$，对所有点求和至多损失 $[L]$。于是
 
 $$
    \frac9{10}P-\frac{a}{n}\#\{\alpha\}\le R+2-[L]\le R+2 .
@@ -119,7 +119,7 @@ $$
                      9\Delta\ge22\rho-2P/5-2 .                 \tag{9}
 $$
 
-对 $w$ 的根 $\beta$ 记其重数为 $b$，令 $r_\beta=\operatorname{ord}_\beta C/d,\ c_\beta=\operatorname{ord}_\beta D/d$。由 $F$ 是 $11d$ 次幂， $b+c_\beta-r_\beta\in11\mathbb Z$。故
+对 $w$ 的根 $\beta$ 记其重数为 $b$，令 $`r_\beta=\operatorname{ord}_\beta C/d,\ c_\beta=\operatorname{ord}_\beta D/d`$。由 $F$ 是 $11d$ 次幂， $b+c_\beta-r_\beta\in11\mathbb Z$。故
 
 $$
      \operatorname{ord}_\beta E/d\ \ge\ \min(r_\beta,b)
