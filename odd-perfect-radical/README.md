@@ -41,6 +41,8 @@
 
 **单份与重复份。** [三进根的配对](simple-shares.md)要求重复份必须有同样大的一组单份，且给重复列供份的底数不能算入。这同时给出 T11 单行双份的短证。
 
+**十次上段的圆周限制。** 在全部 T 组的双极点情形， $p,q,Z$ 中的每一条行都必须有绝对值不同的根。[代数单位引理](torus-integral.md)处理了随序列变化的系数。若接收者的根都在同一个以零为圆心的圆周上，给一份的平方行至少和它一样大。这直接处理 T20、T10、T01 中的 $Z$。T11 的两条单份还要用[旋转与反射引理](torus-rotation.md)及[两个二次式的消元](ten-circles.md)。这个判别条件没有记录在原表编号内，因此不改变下表的计数。
+
 **双极点路径。** 从[小分母表示](double-path.md)出发，用[奇阶旋转引理](odd-rotation.md)证明[两条中间行也可固定](balanced-roots.md)。这适用于有向路径的两个端点已经固定的情形。另有[后续两层的总量下界](first-layer.md)。[环面轨道引理](torus-orbit.md)给出每一层上全部根的共轭性。由此证明[小于接收者的平方来源](torus-descent.md)不需要更高次的幂覆盖。对[四次、六次来源](torus-shares.md)，若其大小严格小于接收者的一半，也有同一结论。一般路径和无界幂覆盖尚待处理。
 
 ### 两张清单
@@ -80,7 +82,7 @@
 
 ## 复核方法
 
-Pell 的[2,178 段记录](pell-range.csv)用 [C++ 整数程序](pell_range.cpp)与 [Python 重放程序](pell_range.py)复算。完整命令及内存提示见[计算与复核](pell-range.md)。仅运行 `python3 -B pell_range.py --receipt pell-range.csv` 可查区间覆盖和误差界，不重算大整数证书。
+Pell 的[2,178 段记录](pell-range.csv)用 [C++ 整数程序](pell_range.cpp)与 [Python 重放程序](pell_range.py)复算。完整命令及内存提示见[计算与复核](pell-range.md)。分别用 GCC 和 Clang 编译并独立重算，所得 CSV 逐字节一致。仅运行 `python3 -B pell_range.py --receipt pell-range.csv` 可查区间覆盖和误差界，不重算大整数证书。
 
 在本目录用 Python 3.9 或更高版本运行。十次清单检查只用标准库和本仓库已有的[精确线性组合核对器](../odd-perfect-e6-e10/research/linear.py)。第一条命令下载两张指定版本原表，先核对 SHA-256，再按原始不等式检查每条证书，最后比对整份覆盖表。可选 `--cases /path/to/cases` 读取本地原表。第二组命令从头搜索并逐字节复核。
 
@@ -92,4 +94,4 @@ cmp coverage.csv "$target/coverage.csv"
 cmp certificates.json "$target/certificates.json"
 ~~~
 
-[27 个 Lean 文件](lean/)共核对 207 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。
+[28 个 Lean 文件](lean/)共核对 217 条引理。使用 Lean 4.36.0 与 [Mathlib 固定版本](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)。在已构建相应 Mathlib 的环境中运行 `lake env python3 /path/to/odd-perfect-radical/check_lean.py`。程序逐文件编译，警告按错误处理，并检查公理列表。[复核记录](lean-check.txt)只列出 `propext`、`Classical.choice` 与 `Quot.sound` 的子集。范围是部分恒等式、余式、次数或不等式的推导。几何论证、整数分配的穷尽性以及全称命题均未完整形式化。

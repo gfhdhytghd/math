@@ -185,6 +185,17 @@ TenCap.lean
 'OddPerfect.TenCap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TenCap.local_multiplicity' depends on axioms: [propext, Quot.sound]
 'OddPerfect.TenCap.product_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenCircles.lean
+'OddPerfect.TenCircles.smaller_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.centered_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.orbit_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.dense_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.reflection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.eliminate' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TenCircles.two_squares' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TenCircles.diff_moments' depends on axioms: [propext, Quot.sound]
+'OddPerfect.TenCircles.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPerfect.TenCircles.real_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 TenDouble.lean
 'OddPerfect.TenDouble.repeated_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TenDouble.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -233,4 +244,4 @@ TwoSources.lean
 'OddPerfect.TwoSources.t11_single' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_payer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OddPerfect.TwoSources.t11_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 27 files and audited 207 declarations.
+Verified 28 files and audited 217 declarations.
